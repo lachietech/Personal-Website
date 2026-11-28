@@ -425,18 +425,13 @@ h2 {
   gap: 12px;
 }
 
-.admin-invoice-list,
-.project-admin-list {
+.admin-invoice-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 10px;
   margin: 16px 0;
 }
 
-.project-admin-list .client-card {
-  display: grid;
-  gap: 4px;
-}
 
 .text-button {
   min-height: 44px;
@@ -1417,17 +1412,6 @@ h2 {
     padding: 0;
   }
 }
-/* Project management uses the portal's existing visual language. */
-.project-admin-layout {
-  display: grid;
-  grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.5fr);
-  gap: 1.25rem;
-  margin-top: 1.5rem;
-}
-.project-import-form {
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--line, #dbe2ea);
-}
 
 .analytics-panel {
   min-width: 0;
@@ -1850,9 +1834,6 @@ h2 {
   font-weight: 400;
 }
 @media (max-width: 850px) {
-  .project-admin-layout {
-    grid-template-columns: 1fr;
-  }
   .inline-field {
     align-items: stretch;
     flex-direction: column;
@@ -2373,10 +2354,6 @@ h2 {
   }
 }
 
-.application-projects {
-  --app-color: #c0b1ff;
-  --app-soft: #272342;
-}
 
 .portal-payment-settings {
   margin-bottom: 20px;
@@ -2643,10 +2620,6 @@ h2 {
   }
 }
 
-.projects-dashboard > .invoice-panel {
-  max-width: 1100px;
-  margin-inline: auto;
-}
 
 /* The shared top bar stays visible while each workspace scrolls. */
 @media screen {
@@ -2725,8 +2698,7 @@ h2 {
     :is(.client-panel, .invoice-panel, .invoice-detail, .editor-form) {
     border-radius: 16px;
   }
-  .portal-app .account-dashboard > .invoice-panel,
-  .portal-app .projects-dashboard > .invoice-panel {
+  .portal-app .account-dashboard > .invoice-panel {
     max-width: none;
   }
   .portal-app .account-dashboard .stack-form {

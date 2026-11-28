@@ -11,16 +11,6 @@ async function readJson(response) {
   return data;
 }
 
-export async function getProjects() {
-  const response = await apiFetch("/clientportal/api/projects", {
-    credentials: "include",
-    cache: "no-store",
-  });
-
-  const data = await readJson(response);
-  return data.projects || [];
-}
-
 export async function sendContactMessage(message) {
   const response = await apiFetch("/clientportal/api/konnect/contact", {
     method: "POST",

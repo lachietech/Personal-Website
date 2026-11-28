@@ -30,8 +30,8 @@ test("global budget covers every router, invalid bodies, preflights and asset-li
     await response.arrayBuffer();
   }
   for (const path of ["/health", "/csrf-token", "/contact", "/clientportal/api/auth/login",
-    "/clientportal/api/projects", "/clientportal/api/konnect/contact",
-    "/clientportal/api/analytics/v1/events", "/meandersuite/api/auth/login",
+    "/clientportal/api/konnect/contact",
+    "/clientportal/api/analytics/v1/events",
     "/hfssuniformsapp/api/auth/login", "/senior-citz/api/notices", "/unknown.js"]) {
     for (const method of ["GET", "POST", "OPTIONS"]) {
       const response = await fetch(base + path, { method, headers: {
@@ -55,8 +55,8 @@ test("localhost proxy forwards all API families and strips spoofed forwarding he
   const proxy = createFrontendApp({ backendUrl: target });
   const base = await listen(t, proxy);
   for (const path of ["/csrf-token", "/contact", "/clientportal/api/auth/login",
-    "/clientportal/api/projects", "/clientportal/api/konnect/contact",
-    "/clientportal/api/analytics/v1/events", "/meandersuite/api/auth/login",
+    "/clientportal/api/konnect/contact",
+    "/clientportal/api/analytics/v1/events",
     "/hfssuniformsapp/api/auth/login", "/senior-citz/api/notices"]) {
     for (const method of ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]) {
       const response = await fetch(base + path + "?test=1", { method,

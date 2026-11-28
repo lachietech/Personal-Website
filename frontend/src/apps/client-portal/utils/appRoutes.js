@@ -12,16 +12,6 @@ export const portalApps = [
     detail: "Keep client accounts and payments together.",
   },
   {
-    id: "projects",
-    href: "/clientportal/projects",
-    label: "Projects",
-    kind: "Portfolio",
-    icon: "bi-kanban",
-    description: "Manage your website projects and GitHub imports.",
-    detail: "Keep your published work up to date.",
-    adminOnly: true,
-  },
-  {
     id: "konnect",
     href: "/clientportal/konnect",
     label: "Konnect Mailbox",

@@ -2,7 +2,8 @@ export const navigationItems = [
   { label: "Home", href: "#home" },
   { label: "About me", href: "#about" },
   { label: "Pricing", href: "#pricing" },
-  { label: "Work", href: "#portfolio" },
+  { label: "VisitPulse", href: "#visitpulse" },
+  { label: "Konnect Mailbox", href: "#konnect" },
 ];
 
 export const services = [

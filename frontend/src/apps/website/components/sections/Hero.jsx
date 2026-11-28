@@ -21,8 +21,8 @@ export function Hero() {
                 experiences.
               </p>
               <div className="hero-actions">
-                <a href="#portfolio" className="btn btn-primary-custom">
-                  Explore my work <Icon name="bi-arrow-down-right" />
+                <a href="#pricing" className="btn btn-primary-custom">
+                  Explore pricing
                 </a>
                 <a href="#contact" className="btn btn-ghost-custom">
                   Start a conversation

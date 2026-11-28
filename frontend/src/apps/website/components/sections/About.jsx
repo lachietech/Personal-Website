@@ -6,7 +6,6 @@ export function About() {
       <div className="container">
         <div className="row g-5 align-items-start">
           <div className="col-lg-5 fade-up">
-            <p className="eyebrow">Nielsen Innovations</p>
             <h2 id="about-heading" className="section-heading">About me</h2>
           </div>
           <div className="col-lg-7 fade-up">

@@ -6,7 +6,7 @@ export function isApiPath(pathname) {
   return (
     pathname === "/csrf-token" ||
     pathname === "/contact" ||
-    /^\/(?:clientportal|hfssuniformsapp|meandersuite|senior-citz)\/api(?:\/|$)/i.test(
+    /^\/(?:clientportal|hfssuniformsapp|senior-citz)\/api(?:\/|$)/i.test(
       pathname,
     )
   );

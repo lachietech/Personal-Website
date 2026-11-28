@@ -21,8 +21,7 @@ to keep both readable. Status labels retain their text as well as colour.
 
 Inter is the shared body font; Space Grotesk is used for headings. Both have local
 system-font fallbacks. Native fields use `color-scheme: dark`, and browser chrome
-uses the matching `theme-color` metadata. The Meander Suite navigation uses its
-existing white logo asset.
+uses the matching `theme-color` metadata.
 
 Application styles retain their layout rules and may alias existing variables to
 the shared tokens. Avoid introducing a separate light palette or hardcoded white

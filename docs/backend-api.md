@@ -7,7 +7,7 @@ This is a route and access reference; request field validation lives in the link
 routers and feature utilities. See [backend setup and architecture](../backend/README.md).
 
 Implementation is split into `backend/main-api`, `backend/konnect-api`,
-`backend/visitpulse-api`, `backend/projects-api`, `backend/meandersuite-api` and
+`backend/visitpulse-api` and
 `backend/hfssuniforms-api`.
 The [API registry](../backend/apis.js) defines their mount paths and startup hooks.
 The `/clientportal/api/konnect` and `/clientportal/api/analytics` prefixes remain
@@ -22,14 +22,13 @@ Browser requests to session-based APIs use `credentials: "include"`. Credentiale
 CORS accepts only exact trusted origins. POST/PUT/PATCH/DELETE requests require
 CSRF, including login and registration, except public Konnect intake.
 
-For portal, website contact and Meander Suite:
+For the portal and website contact:
 
 1. `GET /csrf-token`, preserving response cookies.
 2. Send the returned `csrfToken` in `X-CSRF-Token` on mutations with the same cookies.
 3. Sign in at the relevant login endpoint. Portal uses the `client_portal_session`
-   JWT cookie; Meander Suite uses the Express session.
-4. Retrieve a new token after session regeneration (Meander login/register) or
-   an expired-session/CSRF error.
+   JWT cookie.
+4. Retrieve a new token after an expired-session/CSRF error.
 
 Uniform Shop uses `GET /hfssuniformsapp/api/csrf-token`, its own scoped CSRF cookies,
 and the same `X-CSRF-Token` header. Its authentication cookie is `uniform_shop_session`.
@@ -91,10 +90,6 @@ means a portal user with the `client` role and a linked client record.
 | GET         | `/auth/me`                      | Portal user; current account.                       |
 | PUT         | `/auth/account`                 | Portal user; account/password update.               |
 | GET         | `/client/dashboard`             | Client; own dashboard and billing data.             |
-| GET         | `/projects`                     | No login; published website projects.               |
-| GET, POST   | `/projects/admin`               | Admin; list/create projects.                        |
-| PUT, DELETE | `/projects/admin/:projectId`    | Admin; edit/delete project.                         |
-| POST        | `/projects/admin/import-github` | Admin; import public repositories.                  |
 | POST        | `/analytics/event`              | No login; record event, shared CSRF required.       |
 | GET         | `/analytics/summary`            | Admin; VisitPulse report, optional `days` query.    |
 | GET         | `/konnect/messages`             | Portal user; own mailbox, filtering and pagination. |
@@ -102,14 +97,11 @@ means a portal user with the `client` role and a linked client record.
 
 Sources: [auth](../backend/main-api/routing/auth.js),
 [client](../backend/main-api/routing/client.js),
-[projects](../backend/projects-api/routing/projects.js),
 [analytics](../backend/visitpulse-api/routing/analytics.js),
 [mailbox](../backend/konnect-api/routing/messages.js).
 
-Project routes are owned by the separate Projects API. Its administrator interface
-is `/clientportal/projects`; public website project listings retain the existing
-`/clientportal/api/projects` endpoint. Client, invoice and payment-setting routes
-remain in Main API and are presented together at `/clientportal/billing`.
+Client, invoice and payment-setting routes remain in Main API and are presented
+together at `/clientportal/billing`.
 
 ### Admin clients and billing
 
@@ -172,23 +164,6 @@ Sources: [auth](../backend/hfssuniforms-api/routing/auth.js),
 [products](../backend/hfssuniforms-api/routing/posProducts.js),
 [orders](../backend/hfssuniforms-api/routing/posOrders.js).
 
-## Meander Suite
-
-Paths below start with `/meandersuite/api`.
-
-| Method | Relative path    | Access / purpose                                           |
-| ------ | ---------------- | ---------------------------------------------------------- |
-| POST   | `/auth/register` | No login; register account and establish session.          |
-| POST   | `/auth/login`    | No login; establish session.                               |
-| GET    | `/suite-data`    | Meander-authenticated session; weather/condition analysis. |
-
-Registration accepts `username`, `password`, `passwordconf`, `email`, optional
-`first_name`, `last_name`, and location fields `locationl`, `locations`, `locationc`.
-Login accepts `username`, `password`. Both regenerate the session; retrieve a fresh
-shared CSRF token before the next mutation.
-
-Sources: [auth](../backend/meandersuite-api/routing/auth.js),
-[suite data](../backend/meandersuite-api/routing/suite.js).
 ## Sandgate Seniors API
 
 `/senior-citz/api` provides public notices/timetable reads and authenticated admin

@@ -80,9 +80,9 @@ Static Sites where `render.yaml` has not been applied:
 
 - `/` serves the public homepage.
 - `/clientportal`, `/clientportal/login` and `/clientportal/account` serve the portal.
-- `/clientportal/billing`, `/clientportal/projects`, `/clientportal/konnect` and `/clientportal/visitpulse` each
+- `/clientportal/billing`, `/clientportal/konnect` and `/clientportal/visitpulse` each
   serve their separate application bundle.
-- The Uniform Shop and Meander Suite pages are generated in the same way.
+- The Uniform Shop pages are generated in the same way.
 
 For example, `/clientportal/login` is backed by both
 `frontend/dist/clientportal/login.html` and
@@ -117,7 +117,7 @@ unless `VITE_API_URL` is set. For direct local API calls, set it to
 `http://localhost:5000` and use `http://localhost:5173` for the frontend.
 
 The local proxy forwards `/contact`, `/csrf-token`, `/clientportal/api/*`,
-`/hfssuniformsapp/api/*`, `/meandersuite/api/*` and `/senior-citz/api/*`, including
+`/hfssuniformsapp/api/*` and `/senior-citz/api/*`, including
 uploads and preflight requests. Authentication, CSRF and rate limits still apply.
 Sandgate data endpoints require `MONGO_URI_SENIOR_CITZ`; other data endpoints need
 their databases and external integrations as described in the backend guide.
@@ -168,8 +168,6 @@ Verify live login and message delivery after deployment.
 
 - Client portal: `/clientportal/billing`, with clients, invoices, account email tools
   and expandable payment settings in one workspace. The existing URL is retained.
-- Projects: `/clientportal/projects`, a separate administrator application for
-  portfolio management and GitHub imports.
 - Konnect Mailbox: `/clientportal/konnect`, incoming messages without replies.
 - VisitPulse: `/clientportal/visitpulse`, analytics with existing account permissions.
 

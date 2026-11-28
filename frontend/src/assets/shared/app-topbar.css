@@ -49,14 +49,6 @@ header.app-topbar {
   color: var(--theme-accent);
   font-size: 13px;
 }
-.app-topbar .meander-logo {
-  display: block;
-  width: 145px;
-  max-width: 100%;
-  max-height: 32px;
-  margin: 0;
-  object-fit: contain;
-}
 .app-topbar .app-topbar-actions {
   display: flex;
   flex-wrap: wrap;

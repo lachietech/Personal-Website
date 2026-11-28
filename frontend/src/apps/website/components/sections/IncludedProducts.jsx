@@ -110,9 +110,6 @@ export function IncludedProducts() {
         <div className="included-product-copy fade-up">
           <div className="product-heading-meta">
             <p className="eyebrow">Included with every product</p>
-            <span className="coming-soon-badge">
-              <Icon name="bi-clock" /> Coming soon
-            </span>
           </div>
           <h2 id={`${product.id}-heading`} className="section-heading">
             {product.name}

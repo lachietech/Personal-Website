@@ -16,7 +16,6 @@ function createDatabaseConnection(label) {
   return connection;
 }
 
-export const meandersuiteDb = createDatabaseConnection("MeanderSuite");
 export const uniformsDb = createDatabaseConnection("HFSS Uniforms");
 export const clientPortalDb = createDatabaseConnection("Client Portal");
 export const seniorCitzDb = createDatabaseConnection("Sandgate Seniors");
@@ -24,7 +23,6 @@ export const seniorCitzDb = createDatabaseConnection("Sandgate Seniors");
 const databases = [
   [clientPortalDb, "MONGO_URI_CLIENT"],
   [uniformsDb, "MONGO_URI_UNIFORMS"],
-  [meandersuiteDb, "MONGO_URI_MEANDERSUITE"],
   [seniorCitzDb, "MONGO_URI_SENIOR_CITZ", true],
 ];
 

@@ -5,7 +5,6 @@ import { Contact } from "../components/sections/Contact.jsx";
 import { Hero } from "../components/sections/Hero.jsx";
 import { IncludedProducts } from "../components/sections/IncludedProducts.jsx";
 import { Pricing } from "../components/sections/Pricing.jsx";
-import { Projects } from "../components/sections/Projects.jsx";
 import { useRevealOnScroll } from "../hooks/useRevealOnScroll.js";
 
 export function HomePage() {
@@ -21,7 +20,6 @@ export function HomePage() {
         <About />
         <IncludedProducts />
         <Pricing />
-        <Projects />
         <Contact />
       </main>
       <Footer />

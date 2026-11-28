@@ -31,7 +31,6 @@ export function validateEnvironment(env = process.env) {
     "JWT_SECRET",
     "MONGO_URI_CLIENT",
     "MONGO_URI_UNIFORMS",
-    "MONGO_URI_MEANDERSUITE",
   ];
   const missing = required.filter((key) => !env[key]?.trim());
   if (missing.length) {

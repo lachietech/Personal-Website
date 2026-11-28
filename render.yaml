@@ -71,12 +71,6 @@ services:
       - type: rewrite
         source: /clientportal/konnect
         destination: /konnect.html
-      - type: rewrite
-        source: /clientportal/projects
-        destination: /projects.html
-      - type: redirect
-        source: /clientportal/projects/
-        destination: /clientportal/projects
       - type: redirect
         source: /clientportal/konnect/
         destination: /clientportal/konnect
@@ -86,30 +80,6 @@ services:
       - type: redirect
         source: /clientportal/visitpulse/
         destination: /clientportal/visitpulse
-      - type: rewrite
-        source: /meandersuite
-        destination: /meander-suite.html
-      - type: redirect
-        source: /meandersuite/
-        destination: /meandersuite
-      - type: rewrite
-        source: /meandersuite/login
-        destination: /meander-suite.html
-      - type: redirect
-        source: /meandersuite/login/
-        destination: /meandersuite/login
-      - type: rewrite
-        source: /meandersuite/register
-        destination: /meander-suite.html
-      - type: redirect
-        source: /meandersuite/register/
-        destination: /meandersuite/register
-      - type: rewrite
-        source: /meandersuite/suite
-        destination: /meander-suite.html
-      - type: redirect
-        source: /meandersuite/suite/
-        destination: /meandersuite/suite
       - type: rewrite
         source: /hfssuniformsapp/signin
         destination: /hfss-uniforms.html

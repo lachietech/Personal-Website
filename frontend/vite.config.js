@@ -32,7 +32,6 @@ export default defineConfig(({ mode }) => ({
       input: {
         website: path.resolve(import.meta.dirname, "src/main.jsx"),
         billing: path.resolve(import.meta.dirname, "src/billing.jsx"),
-        projects: path.resolve(import.meta.dirname, "src/projects.jsx"),
         konnect: path.resolve(import.meta.dirname, "src/konnect.jsx"),
         visitpulse: path.resolve(import.meta.dirname, "src/visitpulse.jsx"),
         "client-portal": path.resolve(
@@ -42,10 +41,6 @@ export default defineConfig(({ mode }) => ({
         "hfss-uniforms": path.resolve(
           import.meta.dirname,
           "src/hfssUniforms.jsx",
-        ),
-        "meander-suite": path.resolve(
-          import.meta.dirname,
-          "src/meanderSuite.jsx",
         ),
       },
       output: {

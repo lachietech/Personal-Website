@@ -6,8 +6,6 @@ import visitpulseRouter, {
   publicRouter as visitpulsePublicRouter,
   initialise as initialiseVisitpulse,
 } from "./visitpulse-api/index.js";
-import meandersuiteRouter from "./meandersuite-api/index.js";
-import projectsRouter from "./projects-api/index.js";
 import seniorCitzRouter from "./senior-citz-api/index.js";
 import uniformsRouter, {
   initialise as initialiseUniforms,
@@ -24,11 +22,6 @@ export const apis = [
     initialise: initialiseMain,
   },
   {
-    name: "Projects API",
-    path: "/clientportal/api/projects",
-    router: projectsRouter,
-  },
-  {
     name: "Konnect API",
     path: "/clientportal/api/konnect",
     router: konnectRouter,
@@ -40,11 +33,6 @@ export const apis = [
     router: visitpulseRouter,
     publicRouter: visitpulsePublicRouter,
     initialise: initialiseVisitpulse,
-  },
-  {
-    name: "MeanderSuite API",
-    path: "/meandersuite",
-    router: meandersuiteRouter,
   },
   {
     name: "HFSS Uniforms API",

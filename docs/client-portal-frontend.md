@@ -15,8 +15,8 @@ Keep grid illustrations in the sign-in introduction and selected
 application cards. Form fields, invoice tables and mailbox messages use solid
 surfaces for readability. Decorative pseudo-elements sit behind content and
 ignore pointer input; the print stylesheet removes the canvas for invoices.
-Application colours distinguish billing/analytics (blue), projects (violet)
-and Konnect (green), alongside visible names and icons.
+Application colours distinguish billing/analytics (blue) and Konnect (green),
+alongside visible names and icons.
 
 ## Pages and components
 
@@ -25,7 +25,7 @@ and Konnect (green), alongside visible names and icons.
   administrator or client view.
 - `PortalLayout` provides navigation, the page heading and a keyboard skip link.
 - `frontend/src/components/AppTopbar.jsx` provides the shared 60px desktop bar
-  for the portal, Konnect, Uniform Shop and Meander Suite. Its styles live in
+  for the portal, Konnect and Uniform Shop. Its styles live in
   `frontend/src/assets/shared/app-topbar.css`, loaded by the shared theme so they
   are included on both development and statically hosted pages. Keep navigation
   styles here instead of adding separate header designs for each application.

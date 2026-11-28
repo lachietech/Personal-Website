@@ -8,7 +8,7 @@ for configuration, the API contract and static frontend migration instructions.
 Run `node --test backend/senior-citz-api/tests/integration.test.js` from the root
 to verify the shared middleware and Sandgate workflows without a live database.
 
-Express 5 application using ES modules and three MongoDB databases. It serves APIs
+Express 5 application using ES modules, two required MongoDB databases and an optional Sandgate database. It serves APIs
 only; browser pages and static assets belong to `frontend/`. See the
 [root README](../README.md) for deployment and the [API reference](../docs/backend-api.md)
 for routes and authentication.
@@ -26,7 +26,6 @@ CSRF_SECRET=replace-with-a-different-long-random-secret
 JWT_SECRET=replace-with-another-long-random-secret
 MONGO_URI_CLIENT=mongodb://127.0.0.1:27017/nielsen-client-portal
 MONGO_URI_UNIFORMS=mongodb://127.0.0.1:27017/nielsen-uniforms
-MONGO_URI_MEANDERSUITE=mongodb://127.0.0.1:27017/nielsen-meander
 ```
 
 Then run `npm run dev:backend` and check `http://localhost:5000/health`.
@@ -45,9 +44,8 @@ paths resolve from the process working directory. Restart after configuration ch
 | `SECRET_KEY`                                                                       | Required Express session secret.                                                                                     |
 | `CSRF_SECRET`                                                                      | Required CSRF secret.                                                                                                |
 | `JWT_SECRET`                                                                       | Required signing secret for Uniform Shop and portal JWTs.                                                            |
-| `MONGO_URI_CLIENT`                                                                 | Required portal database URL: clients, billing, projects, Konnect, analytics.                                        |
+| `MONGO_URI_CLIENT`                                                                 | Required portal database URL: clients, billing, Konnect, analytics.                                        |
 | `MONGO_URI_UNIFORMS`                                                               | Required Uniform Shop database URL: accounts, sales, stock, orders, audits.                                          |
-| `MONGO_URI_MEANDERSUITE`                                                           | Required Meander Suite database URL: users and weather records.                                                      |
 | `PORT`                                                                             | `5000`; if specified, an integer from 1 to 65535.                                                                    |
 | `NODE_ENV`                                                                         | Set `development` locally and `production` on the deployed API.                                                      |
 | `TRUST_PROXY`                                                                      | `1` when `RENDER=true`, otherwise `loopback`; configure for your actual proxy.                                       |
@@ -56,12 +54,10 @@ paths resolve from the process working directory. Restart after configuration ch
 | `PUBLIC_SITE_URL`                                                                  | Website origin for email links; falls back to legacy `SITE_URL`, then `https://nielseninnovations.com`.              |
 | `RESEND_API_KEY`                                                                   | Optional outbound portal email credential; without it, sends return a skipped result.                                |
 | `CLIENT_PORTAL_EMAIL_FROM`                                                         | Optional sender; defaults to `Nielsen Innovations <contactus@nielseninnovations.com>`.                               |
-| `API_KEY`                                                                          | Weather API key; required for live Meander Suite weather data.                                                       |
-| `GITHUB_TOKEN`                                                                     | Optional token for admin project import from GitHub.                                                                 |
 | `CLIENT_PORTAL_BOOTSTRAP_ADMIN_USERNAME`, `CLIENT_PORTAL_BOOTSTRAP_ADMIN_PASSWORD` | Credentials for the first portal admin, used only if no admin exists.                                                |
 | `CLIENT_PORTAL_AUTH_TTL`, `AUTH_TOKEN_TTL`                                         | JWT lifetimes: `8h` for portal and `12h` for uniforms. Cookie lifetimes stay fixed at 8h and 12h.                    |
 
-The server validates required configuration before connecting. All three databases
+The server validates required configuration before connecting. The portal and Uniform Shop databases
 are required by this combined API; integration credentials are optional for startup.
 Never put backend secrets in frontend `VITE_*` variables or commit `.env` files.
 
@@ -74,10 +70,8 @@ backend/
   apis.js                    Registry of API routers, URL prefixes and startup hooks
   startup.js                 Runs registered API initialization hooks
   main-api/                  Website contact, portal accounts, clients, invoices, payment settings
-  projects-api/              Published portfolio, project management and GitHub imports
   konnect-api/               Public contact intake, message delivery and private mailboxes
   visitpulse-api/            Analytics event collection, storage and reports
-  meandersuite-api/          Accounts, weather data, analysis and zone presets
   hfssuniforms-api/          Accounts, sales, stock, POS and audits
   shared/
     config/                  Environment, database connections, cookies, HTTP settings
@@ -106,23 +100,21 @@ several features need the same behavior. `app.js` shows middleware order while
 delegates CSRF and rate limits to its middleware folder and applies authentication
 once to protected API routes.
 
-Konnect, VisitPulse and Projects use the account model and authentication middleware owned by
+Konnect and VisitPulse use the account model and authentication middleware owned by
 Main API. Their feature models, routes, services and utilities live
 inside their own API folders. Main API's website contact route calls the Konnect
 delivery service. These explicit imports reuse the existing account system without
 duplicating identities or changing access rules.
 
 The folder split does not change public URLs or move database collections. Konnect,
-VisitPulse, Projects and Main API continue to share `MONGO_URI_CLIENT`; the other two APIs
+VisitPulse and Main API continue to share `MONGO_URI_CLIENT`; the other two APIs
 retain their existing databases.
 
 | API folder         | Existing URL prefixes                                                                       |
 | ------------------ | ------------------------------------------------------------------------------------------- |
 | `main-api`         | `/contact`, `/clientportal/api/auth`, `/clientportal/api/admin`, `/clientportal/api/client` |
-| `projects-api`     | `/clientportal/api/projects`                                                                |
 | `konnect-api`      | `/clientportal/api/konnect`                                                                 |
 | `visitpulse-api`   | `/clientportal/api/analytics`                                                               |
-| `meandersuite-api` | `/meandersuite/api`                                                                         |
 | `hfssuniforms-api` | `/hfssuniformsapp/api`                                                                      |
 
 The shared application owns `/health` and `/csrf-token`.
