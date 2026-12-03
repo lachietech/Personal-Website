@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 import Message from "../models/KonnectMessage.js";
 import User from "../../main-api/models/User.js";
 import { InputError } from "../../shared/utils/security.js";
+import { notifyNewMessage } from "./push.js";
 
 export const WEBSITE_RECIPIENT_USERNAME = "nielseninnovations";
 
@@ -37,7 +38,7 @@ export async function deliverContact(
   }
   // A single write stores the message and all deliveries atomically.
   // Origin is unverified metadata, never an authorization or routing input.
-  return Message.create({
+  const message = await Message.create({
     sourceKey: website ? "website" : "contact",
     sourceName: website ? "Nielsen Innovations website" : "Contact enquiry",
     origin: origin.slice(0, 512),
@@ -51,4 +52,14 @@ export async function deliverContact(
       archived: false,
     })),
   });
+  // Push is best effort after durable message storage. A provider outage must
+  // never turn an accepted enquiry into a failed submission or duplicate retry.
+  try {
+    await notifyNewMessage(message);
+  } catch {
+    console.warn(
+      "Konnect message saved; push notification delivery was unavailable.",
+    );
+  }
+  return message;
 }

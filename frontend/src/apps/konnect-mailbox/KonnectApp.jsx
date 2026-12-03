@@ -19,7 +19,10 @@ function Mailbox({ user }) {
     counts: {},
     pageSize: 25,
   });
-  const [selectedId, setSelectedId] = useState(null);
+  const [selectedId, setSelectedId] = useState(() => {
+    const id = new URLSearchParams(window.location.search).get("message");
+    return /^[a-f\d]{24}$/i.test(id || "") ? id : null;
+  });
   const [message, setMessage] = useState(null);
   const [loading, setLoading] = useState(true);
   const [reading, setReading] = useState(false);
@@ -42,9 +45,14 @@ function Mailbox({ user }) {
       if (!document.hidden) setVersion((value) => value + 1);
     };
     const timer = setInterval(refresh, 30_000);
+    const onPush = (event) => {
+      if (event.data?.type === "konnect:new-message") refresh();
+    };
+    navigator.serviceWorker?.addEventListener("message", onPush);
     window.addEventListener("focus", refresh);
     return () => {
       clearInterval(timer);
+      navigator.serviceWorker?.removeEventListener("message", onPush);
       window.removeEventListener("focus", refresh);
     };
   }, []);

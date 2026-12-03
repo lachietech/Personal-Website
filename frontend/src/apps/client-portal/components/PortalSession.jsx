@@ -28,7 +28,7 @@ export function PortalSession({ children, login = false }) {
           if (login) setReady(true);
           else
             window.location.replace(
-              `/clientportal/login?next=${encodeURIComponent(window.location.pathname)}`,
+              `/clientportal/login?next=${encodeURIComponent(window.location.pathname + window.location.search)}`,
             );
         } else setError(requestError.message);
       });

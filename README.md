@@ -166,6 +166,9 @@ Verify live login and message delivery after deployment.
 
 ## Portal applications and Konnect
 
+Konnect supports opt-in Web Push alerts for new enquiries. See
+[Web Push setup](docs/web-push.md) for VAPID configuration, deployment and testing.
+
 - Client portal: `/clientportal/billing`, with clients, invoices, account email tools
   and expandable payment settings in one workspace. The existing URL is retained.
 - Konnect Mailbox: `/clientportal/konnect`, incoming messages without replies.

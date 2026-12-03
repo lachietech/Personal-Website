@@ -36,6 +36,13 @@ const allowedPaths = new Set([
   ...portalApps.map((app) => app.href),
 ]);
 export function portalDestination(value) {
-  const pathname = typeof value === "string" ? pagePath(value) : "";
+  const pathname =
+    typeof value === "string" ? pagePath(value.split(/[?#]/)[0]) : "";
+  if (pathname === "/clientportal/konnect") {
+    const id = new URL(value, "https://portal.invalid").searchParams.get(
+      "message",
+    );
+    if (/^[a-f\d]{24}$/i.test(id || "")) return `${pathname}?message=${id}`;
+  }
   return allowedPaths.has(pathname) ? pathname : "/clientportal";
 }

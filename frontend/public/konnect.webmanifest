@@ -1,0 +1,12 @@
+{
+  "id": "/clientportal/konnect",
+  "name": "Konnect Mailbox",
+  "short_name": "Konnect",
+  "description": "Your contact enquiries and new message alerts.",
+  "start_url": "/clientportal/konnect",
+  "scope": "/clientportal/",
+  "display": "standalone",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "icons": [{ "src": "/favicon.png", "sizes": "512x512", "type": "image/png" }]
+}

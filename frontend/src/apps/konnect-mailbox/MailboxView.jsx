@@ -1,5 +1,6 @@
 import { AppTopbar } from "../../components/AppTopbar.jsx";
 import { ProductBrand } from "../../components/ProductBrand.jsx";
+import { PushNotifications } from "./PushNotifications.jsx";
 
 const folders = [
   ["inbox", "Inbox", "bi-inbox"],
@@ -91,6 +92,7 @@ export function MailboxView({
           {initials(user.username)}
         </a>
       </AppTopbar>
+      <PushNotifications />
       <div className="konnect-workspace">
         <aside className="konnect-sidebar">
           <p className="konnect-sidebar-heading">YOUR MAILBOX</p>

@@ -1,5 +1,6 @@
 import dotenv from "dotenv";
 import path from "node:path";
+import { pushConfiguration } from "../../konnect-api/utils/push.js";
 
 // The repository-level file remains a migration fallback for existing installs.
 // Only the backend reads it; frontend builds never load server secrets.
@@ -25,6 +26,7 @@ export const environment = Object.freeze({
 
 // Validate only when starting the server; importing the app remains useful in tests.
 export function validateEnvironment(env = process.env) {
+  pushConfiguration(env);
   const required = [
     "SECRET_KEY",
     "CSRF_SECRET",

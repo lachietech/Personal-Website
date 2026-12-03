@@ -39,6 +39,9 @@ paths resolve from the process working directory. Restart after configuration ch
 
 ## Configuration
 
+For optional Konnect Web Push, set `WEB_PUSH_PUBLIC_KEY`, `WEB_PUSH_PRIVATE_KEY`
+and `WEB_PUSH_SUBJECT` on the backend. See [setup and verification](../docs/web-push.md).
+
 | Variable                                                                           | Purpose / default                                                                                                    |
 | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `SECRET_KEY`                                                                       | Required Express session secret.                                                                                     |
