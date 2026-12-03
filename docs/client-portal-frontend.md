@@ -24,7 +24,12 @@ alongside visible names and icons.
   administrator and client views. The billing entry point selects the appropriate
   administrator or client view.
 - `PortalLayout` provides navigation, the page heading and a keyboard skip link.
-- `frontend/src/components/AppTopbar.jsx` provides the shared 60px desktop bar
+- `PortalTopbar` provides the same Applications, Notifications, Notification guide,
+  Account and Sign out menu on every portal page, including billing, Konnect and
+  VisitPulse. App-specific search and actions live in the workspace. The shared
+  navigation stylesheet owns menu and notification popover styles; they do not
+  depend on Konnect's stylesheet. Compact screens use labelled, accessible icons.
+- `frontend/src/components/AppTopbar.jsx` provides the shared desktop bar
   for the portal, Konnect and Uniform Shop. Its styles live in
   `frontend/src/assets/shared/app-topbar.css`, loaded by the shared theme so they
   are included on both development and statically hosted pages. Keep navigation
@@ -36,6 +41,25 @@ alongside visible names and icons.
   and printable document.
 - `BillingNotifications` groups email controls and invoice updates in one panel.
 - Account changes use the shared `/clientportal/account` page.
+- Each hosted website has its own card on Applications. Administrators see the
+  registered websites; clients receive only their enabled assignments from the
+  authenticated API. There is no separate website app directory. Administrators
+  assign and revoke websites under Clients & payments → select a client → Manage
+  client details → Website access. The selected site's controls open inside the
+  shared portal layout. See [website setup and cutover](client-admin-migration/README.md).
+- The three main application cards stay in a separate row above the website
+  cards (stacked on mobile). Administrators also have an analytics card for each hosted website,
+  opening `/clientportal/visitpulse?site=<registered-site-key>`. Clients keep only
+  the single main VisitPulse card. Website reports
+  require an administrator or a current enabled client assignment. They use
+  server-selected tracking accounts and registered origins; the general
+  VisitPulse card retains the signed-in account's own report.
+- `/clientportal/notification-guide` is the authenticated device setup guide for
+  Konnect push alerts, linked from portal navigation and Konnect's top menu beside
+  Notifications. Notification settings open as a dismissible panel from that menu.
+  The guide includes iPhone/iPad Home Screen setup, Android, Windows/Chromebook,
+  Mac, Firefox, permission recovery, testing and disabling alerts on shared devices.
+  The guide fills the available workspace width and scrolls below the shared menu.
 
 ## Responsive behaviour
 

@@ -1,34 +1,24 @@
-import { PortalBrand } from "./PortalBrand.jsx";
-import { AppTopbar } from "../../../components/AppTopbar.jsx";
+import { PortalTopbar } from "./PortalTopbar.jsx";
 
 export function PortalLayout({
   title,
   eyebrow,
   subtitle,
-  actions,
   headerActions,
-  brand,
   children,
   className = "",
+  fullScreen = false,
 }) {
   return (
-    <div className="portal-app">
+    <div className={`portal-app${fullScreen ? " portal-app--workspace" : ""}`}>
       <a className="skip-link" href="#portal-content">
         Skip to content
       </a>
-      <AppTopbar
-        brand={brand || <PortalBrand />}
-        label="Client portal navigation"
-      >
-        <a className="home-link" href="/clientportal">
-          <i className="bi bi-grid" aria-hidden="true" /> Applications
-        </a>
-        {actions}
-      </AppTopbar>
+      <PortalTopbar />
       <main
         id="portal-content"
         tabIndex={-1}
-        className={`portal-main ${className}`}
+        className={`portal-main${fullScreen ? " portal-main--workspace" : ""} ${className}`}
       >
         <section className="portal-header compact-header">
           <div className="portal-header-copy">
@@ -41,14 +31,6 @@ export function PortalLayout({
         {children}
       </main>
     </div>
-  );
-}
-
-export function LogoutButton({ onLogout }) {
-  return (
-    <button className="home-link" type="button" onClick={onLogout}>
-      Sign out
-    </button>
   );
 }
 

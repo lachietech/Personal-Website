@@ -1,5 +1,11 @@
 import { apis } from "./apis.js";
 
+export async function shutdownApplication() {
+  await Promise.all(
+    apis.filter((api) => api.shutdown).map((api) => api.shutdown()),
+  );
+}
+
 // Startup data tasks run only after databases are connected.
 // Preserve the existing nonfatal behavior: log failures and keep the API available.
 export async function initialiseApplication() {

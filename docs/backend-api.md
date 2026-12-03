@@ -9,6 +9,11 @@ routers and feature utilities. See [backend setup and architecture](../backend/R
 Implementation is split into `backend/main-api`, `backend/konnect-api`,
 `backend/visitpulse-api` and
 `backend/hfssuniforms-api`.
+Revolution Rumble's transferred API lives in `backend/revolution-api`, exposed at
+`/revolution-rumble/api`. It has its own bowler session and CSRF contract; portal
+website administration uses the same handlers after checking client assignment.
+See the [Revolution API guide](../backend/revolution-api/README.md) for settings,
+public frontend configuration and deployment order.
 The [API registry](../backend/apis.js) defines their mount paths and startup hooks.
 The `/clientportal/api/konnect` and `/clientportal/api/analytics` prefixes remain
 compatible with existing clients while their implementations live in separate APIs.
@@ -17,6 +22,8 @@ compatible with existing clients while their implementations live in separate AP
 
 Use `Content-Type: application/json` for JSON requests. Shared parsers accept up to
 50 KB; public Konnect intake accepts 16 KB.
+Revolution retains its 1 MiB application body limit and 16 KiB account-request
+limit. Portal tournament and scoring submissions also accept up to 1 MiB.
 
 Browser requests to session-based APIs use `credentials: "include"`. Credentialed
 CORS accepts only exact trusted origins. POST/PUT/PATCH/DELETE requests require

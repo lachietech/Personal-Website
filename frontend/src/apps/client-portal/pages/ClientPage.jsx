@@ -8,7 +8,7 @@ import {
   printInvoice,
 } from "../utils/portalUtils.js";
 import { InvoiceDetail } from "../components/InvoiceDetail.jsx";
-import { LogoutButton, PortalLayout } from "../components/PortalLayout.jsx";
+import { PortalLayout } from "../components/PortalLayout.jsx";
 import { BillingNotifications } from "../components/BillingNotifications.jsx";
 
 export function ClientPage() {
@@ -30,13 +30,6 @@ export function ClientPage() {
       (invoice) => invoice.id === selectedInvoiceId,
     );
   }, [dashboard, selectedInvoiceId]);
-
-  async function logout() {
-    await portalRequest("/clientportal/api/auth/logout", {
-      method: "POST",
-    }).catch(() => {});
-    window.location.assign("/clientportal/login");
-  }
 
   if (!dashboard || error) {
     return (
@@ -82,24 +75,19 @@ export function ClientPage() {
       eyebrow="Client portal"
       title={`Welcome, ${client.contact}.`}
       subtitle="Your invoices, payments and billing notifications."
-      actions={
-        <>
-          {selectedInvoice && (
-            <button
-              className="icon-button"
-              type="button"
-              title="Print selected invoice"
-              aria-label="Print selected invoice"
-              onClick={printInvoice}
-            >
-              <i className="bi bi-printer" aria-hidden="true" />
-            </button>
-          )}
-          <a className="home-link" href="/clientportal/account">
-            Account
-          </a>
-          <LogoutButton onLogout={logout} />
-        </>
+      headerActions={
+        selectedInvoice && (
+          <button
+            className="secondary-button"
+            type="button"
+            title="Print selected invoice"
+            aria-label="Print selected invoice"
+            onClick={printInvoice}
+          >
+            <i className="bi bi-printer" aria-hidden="true" />
+            Print invoice
+          </button>
+        )
       }
     >
       {dashboard.user.mustChangePassword && (

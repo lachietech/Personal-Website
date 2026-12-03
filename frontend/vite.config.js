@@ -38,6 +38,10 @@ export default defineConfig(({ mode }) => ({
           import.meta.dirname,
           "src/clientPortal.jsx",
         ),
+        "uniform-admin": path.resolve(
+          import.meta.dirname,
+          "src/uniformAdmin.js",
+        ),
         "hfss-uniforms": path.resolve(
           import.meta.dirname,
           "src/hfssUniforms.jsx",

@@ -1,0 +1,288 @@
+.website-admin-content {
+  display: grid;
+  gap: 24px;
+}
+.website-admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.portal-app > .website-admin--uniform {
+  overflow: hidden;
+  padding-bottom: 0;
+  scrollbar-gutter: auto;
+}
+.website-admin-frame {
+  display: block;
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  color-scheme: dark;
+  background: var(--theme-background);
+}
+
+/* The imported layouts keep their structure and behaviour; these tokens and
+   presentation rules give them the same identity as the portal. */
+.revolution-admin {
+  --surface: var(--theme-panel);
+  --surface-high: var(--theme-raised);
+  --muted: var(--theme-muted);
+  --line: var(--theme-line);
+  --cyan: var(--theme-accent);
+  --gold: var(--theme-warning);
+  --error: var(--theme-danger);
+  color: var(--theme-text);
+  background: transparent;
+  font-family: var(--theme-font);
+  font-size: 1rem;
+}
+.revolution-admin :is(h1, h2, h3, .editor-title, .section-title) {
+  font-family: var(--theme-heading-font);
+  line-height: 1.25;
+  text-transform: none;
+}
+.revolution-admin h1 {
+  max-width: none;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+.revolution-admin h2 {
+  font-size: 1.3rem;
+}
+.revolution-admin .container {
+  max-width: none;
+  padding-inline: 0;
+}
+.revolution-admin
+  :is(
+    .field,
+    .check,
+    .button,
+    .notice,
+    summary,
+    th,
+    td,
+    small,
+    .small,
+    .row-actions .text-link,
+    .eyebrow,
+    .bonus-input,
+    .opponent
+  ) {
+  font-size: 0.875rem;
+}
+.revolution-admin .field > span {
+  color: var(--theme-text);
+}
+.revolution-admin :is(input, textarea, select) {
+  color: var(--theme-text);
+  background: var(--theme-input);
+  border-color: var(--theme-line);
+  border-radius: 10px;
+}
+.revolution-admin :is(input, textarea)::placeholder {
+  color: var(--theme-muted);
+}
+.revolution-admin .button {
+  color: var(--theme-on-action);
+  background: var(--theme-action);
+  border-color: var(--theme-action);
+  border-radius: 10px;
+}
+.revolution-admin .button:hover:not(:disabled) {
+  background: var(--theme-action-hover);
+  border-color: var(--theme-action-hover);
+  box-shadow: none;
+  transform: none;
+}
+.revolution-admin .button.secondary {
+  color: var(--theme-text);
+  background: var(--theme-raised);
+  border-color: var(--theme-line);
+}
+.revolution-admin .button.secondary:hover:not(:disabled) {
+  background: var(--theme-hover);
+  border-color: var(--theme-line-hover);
+}
+.revolution-admin .button.danger {
+  color: var(--theme-on-action);
+  background: var(--theme-danger-action);
+  border-color: var(--theme-danger-action);
+}
+.revolution-admin
+  :is(dialog, .editor-footer, .stage-options, .tournament-card) {
+  background: var(--theme-panel);
+  border-color: var(--theme-line);
+}
+.revolution-admin :is(th, .table-wrap thead, .table-wrap tfoot, .tabs .active) {
+  color: var(--theme-text);
+  background: var(--theme-raised);
+}
+.revolution-admin .notice {
+  color: var(--theme-danger);
+  background: var(--theme-danger-soft);
+  border-color: var(--theme-danger);
+}
+.revolution-admin .notice.success {
+  color: var(--theme-success);
+  background: var(--theme-success-soft);
+  border-color: var(--theme-success);
+}
+.revolution-admin .notice.info {
+  color: var(--theme-accent);
+  background: var(--theme-accent-soft);
+  border-color: var(--theme-line);
+}
+.revolution-admin .website-app-tabs {
+  margin-bottom: 12px;
+}
+.revolution-admin .website-app-tabs a {
+  font-size: 0.875rem;
+  color: var(--theme-text);
+}
+.revolution-admin .website-app-tabs a.active {
+  color: var(--theme-accent);
+  background: var(--theme-accent-soft);
+  border-color: var(--theme-accent);
+}
+.website-admin-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.website-admin .portal-header {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.website-admin .portal-header {
+  text-align: left;
+  justify-content: space-between;
+}
+.website-admin .portal-header-copy {
+  min-width: 0;
+}
+@media (max-width: 680px) {
+  .website-admin .portal-header {
+    align-items: start;
+    gap: 12px;
+  }
+  .website-admin .portal-subtitle {
+    display: none;
+  }
+  .website-admin .website-admin-actions {
+    margin: 0;
+  }
+  .website-admin .website-admin-actions a {
+    padding: 8px 12px;
+  }
+}
+.website-admin .secondary-button,
+.website-app-assignments .secondary-button {
+  padding: 10px 14px;
+  text-decoration: none;
+}
+.website-admin-content fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 16px;
+}
+.website-admin-content h2,
+.website-admin-content h3 {
+  margin-top: 0;
+}
+.website-admin-content label,
+.website-app-assignments label,
+.website-client-picker {
+  display: grid;
+  gap: 8px;
+  font-size: 0.875rem;
+}
+.website-admin-content :is(input, textarea),
+.website-app-assignments :is(input, select),
+.website-client-picker select {
+  width: 100%;
+  min-width: 0;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.website-app-assignments .checkbox-field {
+  display: flex;
+  align-items: center;
+}
+.website-app-assignments input[type="checkbox"] {
+  width: auto;
+}
+.website-app-assignment {
+  display: grid;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--theme-line);
+  margin-bottom: 20px;
+}
+.website-admin-management {
+  display: grid;
+  gap: 20px;
+}
+.website-client-picker {
+  max-width: 500px;
+}
+.website-notice {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--theme-line);
+}
+.website-notice-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.website-notice-image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  margin-bottom: 16px;
+  border-radius: 8px;
+}
+.website-timetable-row {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 2fr auto;
+  gap: 12px;
+  align-items: end;
+}
+.website-app-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+}
+.website-app-tabs :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  color: var(--theme-text);
+  background: var(--theme-raised);
+  border: 1px solid var(--theme-line);
+  border-radius: 10px;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+}
+.website-app-tabs :is(.active, [aria-current="page"]) {
+  color: var(--theme-accent);
+  background: var(--theme-accent-soft);
+}
+.uniform-admin,
+.revolution-admin {
+  min-width: 0;
+}
+@media (max-width: 850px) {
+  .website-admin-columns,
+  .website-timetable-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

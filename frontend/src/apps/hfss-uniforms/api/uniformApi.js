@@ -1,10 +1,17 @@
 import { apiFetch } from "../../../api/http.js";
+import { appRequest } from "../../website-admin/api.js";
 const BASE_PATH = "/hfssuniformsapp";
+let portalAppId;
+export function configureUniformPortal(appId) {
+  portalAppId = appId;
+}
 
 let csrfToken = "";
 let preparing;
 
 export async function uniformRequest(path, options = {}) {
+  if (portalAppId)
+    return appRequest(portalAppId, path.replace(/^\/api/, ""), options);
   const method = String(options.method || "GET").toUpperCase();
   const headers = new Headers(options.headers || {});
   const isMutation = !["GET", "HEAD", "OPTIONS", "TRACE"].includes(method);

@@ -1,4 +1,5 @@
 @import url("./app-topbar.css");
+@import url("./portal-navigation.css");
 
 /* Shared visual language, taken from the homepage hero. */
 :root {

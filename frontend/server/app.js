@@ -28,12 +28,22 @@ export function createFrontendApp({
           ],
           fontSrc: ["'self'", "https://fonts.gstatic.com", "data:"],
           imgSrc: ["'self'", "data:"],
-          connectSrc: ["'self'", ...(isProduction ? [] : ["http://localhost:5000", "http://127.0.0.1:5000"])],
+          connectSrc: [
+            "'self'",
+            ...(isProduction
+              ? []
+              : ["http://localhost:5000", "http://127.0.0.1:5000"]),
+          ],
           objectSrc: ["'none'"],
-          frameSrc: ["'none'"],
+          frameSrc: ["'self'"],
           workerSrc: ["'self'"],
           manifestSrc: ["'self'"],
-          frameAncestors: ["'none'"],
+          frameAncestors: [
+            (req) =>
+              req.path === "/static/clientportal/uniforms/index.html"
+                ? "'self'"
+                : "'none'",
+          ],
           baseUri: ["'self'"],
           formAction: ["'self'"],
           upgradeInsecureRequests: isProduction ? [] : null,

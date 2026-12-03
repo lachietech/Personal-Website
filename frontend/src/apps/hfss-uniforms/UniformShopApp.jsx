@@ -1,10 +1,12 @@
-import { AuthenticatedApp } from "./AuthenticatedApp.jsx";
-import { SignInPage } from "./pages/SignInPage.jsx";
-import { pagePath } from "../../pagePath.js";
+import { useEffect } from "react";
 
 export function UniformShopApp() {
-  if (pagePath(window.location.pathname) === "/hfssuniformsapp/signin") {
-    return <SignInPage />;
-  }
-  return <AuthenticatedApp />;
+  useEffect(() => {
+    window.location.replace("/clientportal/website-admin?site=uniforms");
+  }, []);
+  return (
+    <p className="portal-loading">
+      Opening the Uniform Shop in your client portal...
+    </p>
+  );
 }

@@ -75,6 +75,10 @@ export async function resolveAuthenticatedUser(req, res = null) {
 }
 
 export async function requireAuth(req, res, next) {
+  // Only the app router can set these after checking the current portal user,
+  // enabled assignment and client ownership. No legacy session is created.
+  if (req.clientApp?.moduleKey === "uniforms" && req.portalUser && req.user) return next();
+  if (process.env.UNIFORMS_PORTAL_ONLY === "true") return res.status(403).json({ error: "Open the Uniform Shop in the Nielsen Innovations client portal." });
   const user = await resolveAuthenticatedUser(req, res);
   if (!user) {
     return res.status(401).json({ error: "Session is no longer valid" });

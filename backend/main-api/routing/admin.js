@@ -4,6 +4,7 @@ import { adminApiLimiter } from "../config.js";
 import { requirePortalAdmin, requirePortalAuth } from "../middleware/auth.js";
 import Client from "../models/Client.js";
 import User from "../models/User.js";
+import ClientApp from "../../client-apps-api/models/ClientApp.js";
 import {
   escapeEmailHtml,
   getBillingPayload,
@@ -180,6 +181,7 @@ router.delete("/clients/:clientId", async (req, res) => {
   await Promise.all([
     Client.deleteOne({ _id: client._id }),
     User.deleteMany({ role: "client", clientId: client._id }),
+    ClientApp.deleteMany({ clientId: client._id }),
   ]);
   return res.json({ ok: true });
 });

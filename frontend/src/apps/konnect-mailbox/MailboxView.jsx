@@ -1,6 +1,4 @@
-import { AppTopbar } from "../../components/AppTopbar.jsx";
-import { ProductBrand } from "../../components/ProductBrand.jsx";
-import { PushNotifications } from "./PushNotifications.jsx";
+import { PortalTopbar } from "../client-portal/components/PortalTopbar.jsx";
 
 const folders = [
   ["inbox", "Inbox", "bi-inbox"],
@@ -29,7 +27,6 @@ function Icon({ name }) {
 }
 
 export function MailboxView({
-  user,
   folder,
   onFolder,
   search,
@@ -51,48 +48,7 @@ export function MailboxView({
   const title = folders.find(([id]) => id === folder)?.[1] || "Inbox";
   return (
     <div className="konnect-app">
-      <AppTopbar
-        brand={
-          <a
-            className="product-brand-link"
-            href="/clientportal/konnect"
-            aria-label="Konnect Mailbox"
-          >
-            <ProductBrand product="konnect" />
-          </a>
-        }
-        search={
-          <label className="konnect-search">
-            <Icon name="bi-search" />
-            <span className="visually-hidden">Search messages</span>
-            <input
-              type="search"
-              placeholder="Search your messages"
-              maxLength={120}
-              value={search}
-              onChange={(event) => onSearch(event.target.value)}
-            />
-          </label>
-        }
-      >
-        <a
-          href="/clientportal"
-          className="konnect-apps-link"
-          aria-label="Applications"
-        >
-          <Icon name="bi-grid" />
-          <span>Applications</span>
-        </a>
-        <a
-          className="konnect-avatar"
-          href="/clientportal/account"
-          aria-label={`Account: ${user.username}`}
-          title={user.username}
-        >
-          {initials(user.username)}
-        </a>
-      </AppTopbar>
-      <PushNotifications />
+      <PortalTopbar />
       <div className="konnect-workspace">
         <aside className="konnect-sidebar">
           <p className="konnect-sidebar-heading">YOUR MAILBOX</p>
@@ -130,6 +86,19 @@ export function MailboxView({
             className="konnect-message-list"
             aria-label={`${title} messages`}
           >
+            <div className="konnect-mailbox-search">
+              <label className="konnect-search">
+                <Icon name="bi-search" />
+                <span className="visually-hidden">Search messages</span>
+                <input
+                  type="search"
+                  placeholder="Search your messages"
+                  maxLength={120}
+                  value={search}
+                  onChange={(event) => onSearch(event.target.value)}
+                />
+              </label>
+            </div>
             <div className="konnect-list-heading">
               <div>
                 <h1>{title}</h1>

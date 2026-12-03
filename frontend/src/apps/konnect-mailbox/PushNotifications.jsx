@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   supportsPush,
   notificationStatus,
@@ -13,9 +13,30 @@ export function PushNotifications() {
   const [busy, setBusy] = useState(true);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const container = useRef(null);
+  const toggle = useRef(null);
   const supported = supportsPush();
   const blocked = supported && Notification.permission === "denied";
   const enabled = status?.subscribed && Notification.permission === "granted";
+
+  useEffect(() => {
+    if (!open) return;
+    const dismissOutside = (event) => {
+      if (!container.current?.contains(event.target)) setOpen(false);
+    };
+    const dismissOnEscape = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("keydown", dismissOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", dismissOutside);
+      document.removeEventListener("keydown", dismissOnEscape);
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!supported) {
@@ -78,10 +99,13 @@ export function PushNotifications() {
   }
 
   return (
-    <div className="konnect-push">
+    <div className="konnect-push" ref={container}>
       <button
+        ref={toggle}
         type="button"
         className="konnect-push-toggle"
+        aria-label={enabled ? "Notifications on" : "Notifications"}
+        title="Notifications"
         aria-expanded={open}
         aria-controls="konnect-push-settings"
         onClick={() => setOpen(!open)}
@@ -90,7 +114,9 @@ export function PushNotifications() {
           className={`bi ${enabled ? "bi-bell-fill" : "bi-bell"}`}
           aria-hidden="true"
         />
-        Notifications{enabled ? " on" : ""}
+        <span className="app-nav-label">
+          Notifications{enabled ? " on" : ""}
+        </span>
       </button>
       {open && (
         <section
@@ -98,7 +124,20 @@ export function PushNotifications() {
           className="konnect-push-settings"
           aria-label="Notification settings"
         >
-          <h2>New message alerts</h2>
+          <div className="konnect-push-heading">
+            <h2>New message alerts</h2>
+            <button
+              type="button"
+              className="portal-popover-close"
+              aria-label="Close notification settings"
+              onClick={() => {
+                setOpen(false);
+                toggle.current?.focus();
+              }}
+            >
+              <i className="bi bi-x-lg" aria-hidden="true" />
+            </button>
+          </div>
           <p>
             Get a private alert when an enquiry arrives. This setting applies to
             this browser and device. Alerts stay enabled after sign out; turn

@@ -6,7 +6,7 @@ export function isApiPath(pathname) {
   return (
     pathname === "/csrf-token" ||
     pathname === "/contact" ||
-    /^\/(?:clientportal|hfssuniformsapp|senior-citz)\/api(?:\/|$)/i.test(
+    /^\/(?:clientportal|hfssuniformsapp|senior-citz|revolution-rumble)\/api(?:\/|$)/i.test(
       pathname,
     )
   );
@@ -81,11 +81,9 @@ export function createApiProxy(backendUrl) {
     );
     upstream.on("error", () => {
       if (res.headersSent) return res.destroy();
-      res
-        .status(502)
-        .json({
-          error: "The service is temporarily unavailable. Please try again.",
-        });
+      res.status(502).json({
+        error: "The service is temporarily unavailable. Please try again.",
+      });
     });
     req.on("aborted", () => upstream.destroy());
     res.on("close", () => {

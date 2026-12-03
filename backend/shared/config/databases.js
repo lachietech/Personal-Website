@@ -4,9 +4,9 @@ import "./environment.js";
 mongoose.set("sanitizeFilter", true);
 mongoose.set("strictQuery", true);
 
-function createDatabaseConnection(label) {
+function createDatabaseConnection(label, instance = mongoose) {
   // Models can register on these handles without opening network connections.
-  const connection = mongoose.createConnection();
+  const connection = instance.createConnection();
   connection.on("connected", () =>
     console.log(`Connected to ${label} database.`),
   );
@@ -19,11 +19,18 @@ function createDatabaseConnection(label) {
 export const uniformsDb = createDatabaseConnection("HFSS Uniforms");
 export const clientPortalDb = createDatabaseConnection("Client Portal");
 export const seniorCitzDb = createDatabaseConnection("Sandgate Seniors");
+// Preserve the imported API's query behaviour on its own Mongoose instance;
+// Nielsen's global filter settings continue to protect the other modules.
+export const revolutionDb = createDatabaseConnection(
+  "Revolution Rumble",
+  new mongoose.Mongoose({ sanitizeFilter: false, strictQuery: false }),
+);
 
 const databases = [
   [clientPortalDb, "MONGO_URI_CLIENT"],
   [uniformsDb, "MONGO_URI_UNIFORMS"],
   [seniorCitzDb, "MONGO_URI_SENIOR_CITZ", true],
+  [revolutionDb, "MONGO_URI_REVOLUTION", true],
 ];
 
 export async function connectDatabases(env = process.env) {

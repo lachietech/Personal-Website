@@ -7,6 +7,11 @@ import visitpulseRouter, {
   initialise as initialiseVisitpulse,
 } from "./visitpulse-api/index.js";
 import seniorCitzRouter from "./senior-citz-api/index.js";
+import clientAppsRouter from "./client-apps-api/index.js";
+import revolutionRouter, {
+  initialise as initialiseRevolution,
+  shutdown as shutdownRevolution,
+} from "./revolution-api/index.js";
 import uniformsRouter, {
   initialise as initialiseUniforms,
 } from "./hfssuniforms-api/index.js";
@@ -14,7 +19,23 @@ import uniformsRouter, {
 // Register API modules here. Keep existing URL prefixes stable for their clients.
 // publicRouter is reserved for endpoints with their own origin/input/rate policies.
 export const apis = [
-  { name: "Sandgate Seniors API", path: "/senior-citz/api", router: seniorCitzRouter },
+  {
+    name: "Revolution Rumble API",
+    path: "/revolution-rumble",
+    isolatedRouter: revolutionRouter,
+    initialise: initialiseRevolution,
+    shutdown: shutdownRevolution,
+  },
+  {
+    name: "Client website apps",
+    path: "/clientportal/api/apps",
+    router: clientAppsRouter,
+  },
+  {
+    name: "Sandgate Seniors API",
+    path: "/senior-citz/api",
+    router: seniorCitzRouter,
+  },
   {
     name: "Main API",
     path: "/",

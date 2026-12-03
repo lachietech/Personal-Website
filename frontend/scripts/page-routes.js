@@ -4,6 +4,8 @@ export const pageRoutes = {
   "/clientportal": "clientportal.html",
   "/clientportal/login": "clientportal.html",
   "/clientportal/account": "clientportal.html",
+  "/clientportal/notification-guide": "clientportal.html",
+  "/clientportal/website-admin": "clientportal.html",
   "/clientportal/admin": "clientportal.html",
   "/clientportal/client": "clientportal.html",
   "/clientportal/billing": "billing.html",

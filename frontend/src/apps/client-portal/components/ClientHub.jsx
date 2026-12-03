@@ -4,6 +4,7 @@ import { amountOwing, money, printInvoice } from "../utils/portalUtils.js";
 import { ClientForm } from "./ClientForm.jsx";
 import { InvoiceDetail } from "./InvoiceDetail.jsx";
 import { InvoiceForm } from "./InvoiceForm.jsx";
+import { ClientAppAssignments } from "./ClientAppAssignments.jsx";
 
 export function ClientHub({
   client,
@@ -85,6 +86,7 @@ export function ClientHub({
             <span>Manage client details</span>
           </summary>
           {clientForm}
+          <ClientAppAssignments key={client.id} clientId={client.id} />
         </details>
       </section>
 

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { ProductBrand } from "../../components/ProductBrand.jsx";
 import { PortalSession } from "../client-portal/components/PortalSession.jsx";
 import { PortalLayout } from "../client-portal/components/PortalLayout.jsx";
 import { AnalyticsPanel } from "../client-portal/components/AnalyticsPanel.jsx";
@@ -7,23 +6,20 @@ export function VisitPulseApp() {
   const [days, setDays] = useState(30);
   const [refreshKey, setRefreshKey] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [website, setWebsite] = useState(null);
+  const site = new URLSearchParams(window.location.search).get("site");
 
   return (
     <PortalSession>
       {() => (
         <PortalLayout
-          brand={
-            <a
-              className="product-brand-link"
-              href="/clientportal/visitpulse"
-              aria-label="VisitPulse Analytics"
-            >
-              <ProductBrand product="visitpulse" />
-            </a>
-          }
           eyebrow="VisitPulse"
-          title="Website analytics"
-          subtitle="A clearer view of your audience."
+          title={website ? `${website.name} analytics` : "Website analytics"}
+          subtitle={
+            site
+              ? "Traffic and visitor insights for this website."
+              : "A clearer view of your audience."
+          }
           className="visitpulse-main"
           headerActions={
             <div className="analytics-controls">
@@ -56,6 +52,8 @@ export function VisitPulseApp() {
           }
         >
           <AnalyticsPanel
+            site={site}
+            onWebsiteChange={setWebsite}
             days={days}
             refreshKey={refreshKey}
             onLoadingChange={setLoading}

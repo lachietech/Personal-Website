@@ -1,21 +1,13 @@
 import { useState } from "react";
-import { portalRequest } from "../api/portalApi.js";
 import { useAdminPortal } from "../hooks/useAdminPortal.js";
 import { BillingForm } from "../components/BillingForm.jsx";
 import { ClientHub } from "../components/ClientHub.jsx";
 import { ClientList } from "../components/ClientList.jsx";
-import { LogoutButton, PortalLayout } from "../components/PortalLayout.jsx";
+import { PortalLayout } from "../components/PortalLayout.jsx";
 
 export function AdminPage({ user }) {
   const portal = useAdminPortal();
   const [createClient, setCreateClient] = useState(false);
-
-  async function logout() {
-    await portalRequest("/clientportal/api/auth/logout", {
-      method: "POST",
-    }).catch(() => {});
-    window.location.assign("/clientportal/login");
-  }
 
   function selectClient(clientId) {
     portal.setSelectedClientId(clientId);
@@ -32,18 +24,11 @@ export function AdminPage({ user }) {
 
   return (
     <PortalLayout
+      fullScreen
       className="admin-dashboard"
       eyebrow="Clients & payments"
       title="Client portal"
       subtitle="Client accounts, invoices and payment settings in one workspace."
-      actions={
-        <>
-          <a className="home-link" href="/clientportal/account">
-            Account
-          </a>
-          <LogoutButton onLogout={logout} />
-        </>
-      }
     >
       {user?.mustChangePassword && (
         <section className="notice warning">

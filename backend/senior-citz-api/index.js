@@ -18,6 +18,8 @@ router.use((_req, res, next) => {
 const validText = (value, max) => typeof value === "string" && value.trim().length > 0 && value.length <= max;
 const sessionAction = (req, action) => new Promise((resolve, reject) => req.session[action](error => error ? reject(error) : resolve()));
 async function requireAdmin(req, res, next) {
+  if (req.clientApp?.moduleKey === "sandgate-seniors" && req.portalUser) return next();
+  if (process.env.SENIOR_CITZ_PORTAL_ONLY === "true") return res.status(403).json({ error: "Open website administration in the Nielsen Innovations client portal." });
   if (!req.session.seniorCitzAdmin || !await Admin.exists({ _id: req.session.seniorCitzAdmin })) {
     return res.status(401).json({ error: "Unauthorized" });
   }

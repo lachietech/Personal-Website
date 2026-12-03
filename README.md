@@ -116,7 +116,7 @@ Development builds use relative API URLs
 unless `VITE_API_URL` is set. For direct local API calls, set it to
 `http://localhost:5000` and use `http://localhost:5173` for the frontend.
 
-The local proxy forwards `/contact`, `/csrf-token`, `/clientportal/api/*`,
+The local proxy forwards `/contact`, `/csrf-token`, `/clientportal/api/*`, `/revolution-rumble/api/*`,
 `/hfssuniformsapp/api/*` and `/senior-citz/api/*`, including
 uploads and preflight requests. Authentication, CSRF and rate limits still apply.
 Sandgate data endpoints require `MONGO_URI_SENIOR_CITZ`; other data endpoints need

@@ -5,10 +5,10 @@ import { MailboxView } from "./MailboxView.jsx";
 
 const API = "/clientportal/api/konnect";
 export function KonnectApp() {
-  return <PortalSession>{(user) => <Mailbox user={user} />}</PortalSession>;
+  return <PortalSession>{() => <Mailbox />}</PortalSession>;
 }
 
-function Mailbox({ user }) {
+function Mailbox() {
   const [folder, setFolder] = useState("inbox");
   const [search, setSearch] = useState("");
   const [query, setQuery] = useState("");
@@ -144,7 +144,6 @@ function Mailbox({ user }) {
   }
   return (
     <MailboxView
-      user={user}
       folder={folder}
       onFolder={chooseFolder}
       search={search}

@@ -1,0 +1,219 @@
+/* Presentation only. All sales, stock, forecast and POS controllers are native. */
+:root {
+  --navy: var(--theme-text);
+  --teal: var(--theme-accent);
+  --white: var(--theme-on-action);
+  --blue-grey: var(--theme-text);
+  --muted: var(--theme-muted);
+  --surface: var(--theme-raised);
+  --surface-alt: var(--theme-input);
+  --border: var(--theme-line);
+  --shadow: var(--theme-shadow);
+  --shadow-soft: var(--theme-shadow-small);
+  --danger: var(--theme-danger);
+  --danger-dark: var(--theme-danger-action);
+  --success: var(--theme-success);
+  --success-bg: var(--theme-success-soft);
+  --warning-bg: var(--theme-warning-soft);
+}
+html {
+  scroll-behavior: auto;
+}
+body {
+  padding: 0;
+  font: 400 1rem/1.5 var(--theme-font);
+  background: var(--theme-background);
+  color: var(--theme-text);
+}
+#appContainer {
+  max-width: none;
+  margin: 0;
+  padding: 0 0 24px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+/* The outer portal supplies the application title, account menu and sign-out. */
+#appContainer > header {
+  display: none;
+}
+.navbar {
+  gap: 8px;
+  padding: 0 0 20px;
+  margin: 0;
+}
+.nav-btn {
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  color: var(--theme-text);
+  background: var(--theme-raised);
+  border: 1px solid var(--theme-line);
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.nav-btn.active {
+  color: var(--theme-accent);
+  background: var(--theme-accent-soft);
+  border-color: var(--theme-accent);
+  box-shadow: none;
+}
+.nav-btn:hover {
+  background: var(--theme-hover);
+  box-shadow: none;
+  transform: none;
+}
+:is(
+  .card,
+  .dashboard-panel,
+  .stat-card,
+  .snapshot-dropdown,
+  .month-compare-details,
+  .pos-panel,
+  .modal-content,
+  .pos-product-btn,
+  .pos-cart-item,
+  .stock-product-card,
+  .stock-summary-card,
+  .access-audit-panel,
+  .account-summary-item
+) {
+  background: var(--theme-panel);
+  border-color: var(--theme-line);
+  box-shadow: none;
+}
+:is(h1, h2, h3, h4, .stat-value) {
+  font-family: var(--theme-heading-font);
+}
+:is(.card, .modal-content) {
+  border-radius: 16px;
+}
+:is(input, select, textarea) {
+  color: var(--theme-text);
+  background: var(--theme-input);
+  border: 1px solid var(--theme-line);
+  border-radius: 10px;
+  font: inherit;
+}
+.filter-group :is(input, select),
+.form-group :is(input, select, textarea),
+.month-input input {
+  color: var(--theme-text);
+  background: var(--theme-input);
+  border-color: var(--theme-line);
+}
+.filters,
+.pos-keypad-shell,
+.source-chip {
+  background: var(--theme-raised);
+  border-color: var(--theme-line);
+}
+.pos-panel,
+.filter-group,
+.pos-group-filter {
+  min-width: 0;
+}
+#monthInputsContainer strong {
+  color: var(--theme-text) !important;
+}
+#monthInputsContainer > div {
+  border-color: var(--theme-line) !important;
+}
+:is(input, textarea)::placeholder {
+  color: var(--theme-muted);
+}
+.btn {
+  min-height: 44px;
+  border-radius: 10px;
+  font: 500 0.875rem/1.4 var(--theme-font);
+  box-shadow: none;
+}
+.btn-primary,
+.btn-success {
+  color: var(--theme-on-action);
+  background: var(--theme-action);
+  border-color: var(--theme-action);
+}
+.btn-primary:hover,
+.btn-success:hover {
+  color: var(--theme-on-action);
+  background: var(--theme-action-hover);
+  box-shadow: none;
+}
+.btn-secondary {
+  color: var(--theme-text);
+  background: var(--theme-raised);
+  border-color: var(--theme-line);
+}
+.btn-secondary:hover {
+  color: var(--theme-text);
+  background: var(--theme-hover);
+  box-shadow: none;
+}
+.btn-danger {
+  color: var(--theme-on-action);
+  background: var(--theme-danger-action);
+}
+:is(
+  thead,
+  th,
+  .receipt-preview,
+  .snapshot-dropdown summary,
+  .month-compare-details summary,
+  .pos-total-row
+) {
+  color: var(--theme-text);
+  background: var(--theme-raised);
+}
+tbody tr:hover {
+  background: var(--theme-hover);
+}
+.status-message.success {
+  color: var(--theme-success);
+  background: var(--theme-success-soft);
+}
+.status-message.error {
+  color: var(--theme-danger);
+  background: var(--theme-danger-soft);
+}
+.status-message.info {
+  color: var(--theme-accent);
+  background: var(--theme-accent-soft);
+}
+:is(label, th, td, .stat-label, .stat-subtext) {
+  font-size: 0.875rem;
+}
+.close {
+  color: var(--theme-text);
+}
+.modal {
+  background: rgb(7 17 31 / 85%);
+}
+:focus-visible {
+  outline: 3px solid var(--theme-accent);
+  outline-offset: 3px;
+}
+@media (max-width: 680px) {
+  .navbar {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    scrollbar-width: thin;
+  }
+  .nav-btn {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+  }
+  #appContainer {
+    padding: 0 0 16px;
+  }
+}

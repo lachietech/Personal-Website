@@ -3,8 +3,11 @@ import {
   connectDatabases,
   disconnectDatabases,
 } from "./shared/config/databases.js";
-import { environment, validateEnvironment } from "./shared/config/environment.js";
-import { initialiseApplication } from "./startup.js";
+import {
+  environment,
+  validateEnvironment,
+} from "./shared/config/environment.js";
+import { initialiseApplication, shutdownApplication } from "./startup.js";
 
 let server;
 let shuttingDown = false;
@@ -21,6 +24,7 @@ async function shutdown() {
         server.close((error) => (error ? reject(error) : resolve())),
       );
     }
+    await shutdownApplication();
     await disconnectDatabases();
   } catch (error) {
     console.error("Backend shutdown failed:", error.message);

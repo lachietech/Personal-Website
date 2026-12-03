@@ -1,5 +1,12 @@
 # Backend API
 
+Revolution Rumble's full API is now hosted here at `/revolution-rumble/api`.
+Portal website administration invokes its local handlers. Set optional
+`MONGO_URI_REVOLUTION` to the existing Revolution database, then configure its
+namespaced session and email settings in the
+[transfer and deployment guide](revolution-api/README.md). Bowler accounts,
+registrations, scoring and email templates retain their existing collections.
+
 Sandgate Seniors is also available at `/senior-citz/api`. Set optional
 `MONGO_URI_SENIOR_CITZ` to its existing database URI to enable it. Its `admins`,
 `notices` and `timetables` collections remain isolated from the other APIs. See the
@@ -8,7 +15,7 @@ for configuration, the API contract and static frontend migration instructions.
 Run `node --test backend/senior-citz-api/tests/integration.test.js` from the root
 to verify the shared middleware and Sandgate workflows without a live database.
 
-Express 5 application using ES modules, two required MongoDB databases and an optional Sandgate database. It serves APIs
+Express 5 application using ES modules, two required MongoDB databases and optional Sandgate and Revolution databases. It serves APIs
 only; browser pages and static assets belong to `frontend/`. See the
 [root README](../README.md) for deployment and the [API reference](../docs/backend-api.md)
 for routes and authentication.
@@ -76,6 +83,7 @@ backend/
   konnect-api/               Public contact intake, message delivery and private mailboxes
   visitpulse-api/            Analytics event collection, storage and reports
   hfssuniforms-api/          Accounts, sales, stock, POS and audits
+  revolution-api/            Tournaments, scoring, registrations, bowler accounts and emails
   shared/
     config/                  Environment, database connections, cookies, HTTP settings
     middleware/              CSRF, origins, cache policy, rate limits, input guards, errors
@@ -119,6 +127,7 @@ retain their existing databases.
 | `konnect-api`      | `/clientportal/api/konnect`                                                                 |
 | `visitpulse-api`   | `/clientportal/api/analytics`                                                               |
 | `hfssuniforms-api` | `/hfssuniformsapp/api`                                                                      |
+| `revolution-api` | `/revolution-rumble/api`; admin handlers also serve assigned portal website apps. |
 
 The shared application owns `/health` and `/csrf-token`.
 

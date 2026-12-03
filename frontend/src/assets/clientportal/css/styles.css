@@ -2227,6 +2227,17 @@ h2 {
   gap: 16px;
   padding: 10px 0 70px;
 }
+.application-grid-primary {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.application-grid-websites {
+  margin-top: 24px;
+}
+@media (max-width: 680px) {
+  .application-grid.application-grid-primary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .application-card {
   --app-color: var(--theme-accent);
   --app-soft: var(--theme-accent-soft);
@@ -2622,6 +2633,18 @@ h2 {
 
 
 /* The shared top bar stays visible while each workspace scrolls. */
+/* Explicit workspace mode also lets embedded native applications fill the
+   available height without creating a second outer scrollbar. */
+.portal-app--workspace > .portal-main--workspace {
+  display: flex;
+  flex-direction: column;
+}
+.portal-main--workspace > .portal-header {
+  flex: 0 0 auto;
+}
+.portal-main--workspace > .admin-workspace {
+  flex: 1 0 auto;
+}
 @media screen {
   body:has(.portal-app),
   body:has(.konnect-app) {

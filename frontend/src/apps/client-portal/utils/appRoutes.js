@@ -33,16 +33,49 @@ export const portalApps = [
 const allowedPaths = new Set([
   "/clientportal",
   "/clientportal/account",
+  "/clientportal/notification-guide",
+  "/clientportal/website-admin",
   ...portalApps.map((app) => app.href),
 ]);
 export function portalDestination(value) {
   const pathname =
     typeof value === "string" ? pagePath(value.split(/[?#]/)[0]) : "";
+  if (pathname === "/clientportal/website-admin") {
+    const query = new URL(value, "https://portal.invalid").searchParams;
+    const app = query.get("app");
+    if (/^[a-f\d]{24}$/i.test(app || "")) return `${pathname}?app=${app}`;
+    const site = query.get("site");
+    if (
+      [
+        "sandgate-seniors",
+        "revolution-rumble",
+        "uniforms",
+        "logan-city-tenpin",
+        "steven-bone",
+      ].includes(site)
+    )
+      return `${pathname}?site=${site}`;
+  }
   if (pathname === "/clientportal/konnect") {
     const id = new URL(value, "https://portal.invalid").searchParams.get(
       "message",
     );
     if (/^[a-f\d]{24}$/i.test(id || "")) return `${pathname}?message=${id}`;
+  }
+  if (pathname === "/clientportal/visitpulse") {
+    const site = new URL(value, "https://portal.invalid").searchParams.get(
+      "site",
+    );
+    if (
+      [
+        "sandgate-seniors",
+        "revolution-rumble",
+        "uniforms",
+        "logan-city-tenpin",
+        "steven-bone",
+      ].includes(site)
+    )
+      return `${pathname}?site=${site}`;
   }
   return allowedPaths.has(pathname) ? pathname : "/clientportal";
 }

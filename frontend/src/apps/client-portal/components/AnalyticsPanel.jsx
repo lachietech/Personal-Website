@@ -207,7 +207,13 @@ function Ranking({ title, items, field, compact = false }) {
   );
 }
 
-export function AnalyticsPanel({ days = 30, refreshKey = 0, onLoadingChange }) {
+export function AnalyticsPanel({
+  days = 30,
+  refreshKey = 0,
+  onLoadingChange,
+  site,
+  onWebsiteChange,
+}) {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -216,16 +222,19 @@ export function AnalyticsPanel({ days = 30, refreshKey = 0, onLoadingChange }) {
     setLoading(true);
     try {
       const summary = await portalRequest(
-        `/clientportal/api/analytics/summary?days=${days}`,
+        `/clientportal/api/analytics/summary?days=${days}${site !== undefined && site !== null ? `&site=${encodeURIComponent(site)}` : ""}`,
       );
       setData(summary);
+      onWebsiteChange?.(summary.website || null);
       setError("");
     } catch (requestError) {
+      setData(null);
+      onWebsiteChange?.(null);
       setError(requestError.message);
     } finally {
       setLoading(false);
     }
-  }, [days]);
+  }, [days, site, onWebsiteChange]);
 
   useEffect(() => {
     load();
@@ -251,6 +260,17 @@ export function AnalyticsPanel({ days = 30, refreshKey = 0, onLoadingChange }) {
         <div className="analytics-loading" role="status">
           <span className="loading-ring" aria-hidden="true" />
           Loading analytics…
+        </div>
+      ) : data?.website?.configured === false ? (
+        <div className="notice analytics-notice" role="status">
+          <div>
+            <h2>Analytics setup pending</h2>
+            <p>
+              VisitPulse tracking is not connected for {data.website.name} yet.
+              Reports will appear here once its tracking account and website
+              origins are configured.
+            </p>
+          </div>
         </div>
       ) : (
         data && (
