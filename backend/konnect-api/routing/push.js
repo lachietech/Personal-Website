@@ -1,7 +1,6 @@
 import express from "express";
-import rateLimit from "express-rate-limit";
+import { createRateLimiter } from "../../shared/middleware/createRateLimiter.js";
 import { requirePortalAuth } from "../../main-api/middleware/auth.js";
-import { apiLimiter } from "../../shared/middleware/rateLimits.js";
 import { InputError } from "../../shared/utils/security.js";
 import Subscription from "../models/PushSubscription.js";
 import {
@@ -12,7 +11,7 @@ import {
 import { sendPush } from "../services/push.js";
 
 const router = express.Router();
-router.use("/push", apiLimiter, requirePortalAuth);
+router.use("/push", requirePortalAuth);
 router.get("/push/config", (_req, res) => {
   const { enabled, publicKey } = pushConfiguration();
   res.json({ enabled, publicKey: publicKey || null });
@@ -59,11 +58,9 @@ router.delete("/push/subscriptions", async (req, res) => {
 });
 router.post(
   "/push/test",
-  rateLimit({
+  createRateLimiter({
     windowMs: 60_000,
     limit: 3,
-    standardHeaders: true,
-    legacyHeaders: false,
     message: { error: "Please wait before sending another test notification." },
   }),
   async (req, res) => {

@@ -1,4 +1,5 @@
 import express from "express";
+import { apiLimiter } from "../../shared/middleware/rateLimits.js";
 import { requirePortalAuth, requirePortalClient } from "../middleware/auth.js";
 import Client from "../models/Client.js";
 import {
@@ -8,7 +9,7 @@ import {
 } from "../utils/portal-data.js";
 
 const router = express.Router();
-router.use(requirePortalAuth, requirePortalClient);
+router.use(apiLimiter, requirePortalAuth, requirePortalClient);
 
 router.get("/dashboard", async (req, res) => {
   const [client, billing] = await Promise.all([

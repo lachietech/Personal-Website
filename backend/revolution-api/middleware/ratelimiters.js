@@ -1,14 +1,10 @@
-import rateLimit from 'express-rate-limit';
+import { createRateLimiter } from '../../shared/middleware/createRateLimiter.js';
 
-function createLimiter(max, windowMs, errorMessage) {
-    return rateLimit({
+function createLimiter(limit, windowMs, errorMessage) {
+    return createRateLimiter({
         windowMs,
-        max,
-        standardHeaders: true,
-        legacyHeaders: false,
-        handler: (req, res) => {
-            return res.status(429).send({ error: errorMessage });
-        }
+        limit,
+        message: { error: errorMessage },
     });
 }
 

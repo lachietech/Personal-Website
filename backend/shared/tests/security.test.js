@@ -8,11 +8,15 @@ process.env.NODE_ENV = "development";
 process.env.SECRET_KEY = "security-test-session-secret";
 process.env.CSRF_SECRET = "security-test-csrf-secret";
 const { createApp } = await import("../../app.js");
+const { apis } = await import("../../apis.js");
 
 async function listen(t, app) {
   const server = app.listen(0, "127.0.0.1");
   await new Promise(resolve => server.once("listening", resolve));
-  t.after(() => new Promise(resolve => server.close(resolve)));
+  t.after(() => {
+    server.closeAllConnections();
+    return new Promise(resolve => server.close(resolve));
+  });
   return `http://127.0.0.1:${server.address().port}`;
 }
 
@@ -32,8 +36,10 @@ test("global budget covers every router, invalid bodies, preflights and asset-li
   for (const path of ["/health", "/csrf-token", "/contact", "/clientportal/api/auth/login",
     "/clientportal/api/konnect/contact",
     "/clientportal/api/analytics/v1/events",
-    "/hfssuniformsapp/api/auth/login", "/senior-citz/api/notices", "/unknown.js"]) {
-    for (const method of ["GET", "POST", "OPTIONS"]) {
+    "/hfssuniformsapp/api/auth/login", "/senior-citz/api/notices",
+    "/revolution-rumble/api/auth/login", "/clientportal/api/apps", "/unknown.js",
+    ...apis.map(api => `${api.path.replace(/\/$/, "")}/unknown.js`)]) {
+    for (const method of ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]) {
       const response = await fetch(base + path, { method, headers: {
         Origin: "http://localhost:5173", "Content-Type": "application/json",
       }, ...(method === "POST" ? { body: "{" } : {}) });
@@ -41,9 +47,19 @@ test("global budget covers every router, invalid bodies, preflights and asset-li
       assert.ok(Number(response.headers.get("retry-after")) > 0);
       assert.equal(response.headers.get("access-control-allow-origin"), "http://localhost:5173");
       assert.equal(response.headers.get("set-cookie"), null);
-      assert.match((await response.json()).error, /Too many/);
+      assert.equal(response.headers.get("cache-control"), "no-store");
+      if (method === "HEAD") assert.equal(await response.text(), "");
+      else assert.match((await response.json()).error, /Too many/);
     }
   }
+});
+
+test("new application instances start with independent global budgets", async t => {
+  const base = await listen(t, createApp());
+  const response = await fetch(base + "/health");
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("ratelimit-remaining"), "999");
+  await response.arrayBuffer();
 });
 
 test("localhost proxy forwards all API families and strips spoofed forwarding headers", async t => {

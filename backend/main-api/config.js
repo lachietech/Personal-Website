@@ -1,20 +1,19 @@
-import rateLimit from "express-rate-limit";
+import { createRateLimiter } from "../shared/middleware/createRateLimiter.js";
 
 export const PORTAL_BASE_PATH = "/clientportal";
 
-export const loginLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 10,
-  standardHeaders: true,
-  legacyHeaders: false,
+export const loginLimiter = createRateLimiter({
+  limit: 10,
   skipSuccessfulRequests: true,
   message: { error: "Too many sign in attempts. Please try again later." },
 });
 
-export const adminApiLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 300,
-  standardHeaders: true,
-  legacyHeaders: false,
+export const adminApiLimiter = createRateLimiter({
+  limit: 300,
   message: { error: "Too many portal requests. Please try again later." },
+});
+
+export const accountUpdateLimiter = createRateLimiter({
+  limit: 20,
+  message: { error: "Too many account changes. Please try again later." },
 });

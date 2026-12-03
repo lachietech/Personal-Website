@@ -11,6 +11,7 @@ import emailTemplateRoutes from './routes/emailTemplateRoutes.js';
 import { cors } from './middleware/cors.js';
 import authRoutes from './routes/authRoutes.js';
 import { validateAccountSession } from './middleware/accountSession.js';
+import { createGeneralLimiter } from '../shared/middleware/rateLimits.js';
 
 export function createApp({ store, sessionSecret, isProduction = false, trustProxy = 0, healthCheck = () => true, frontendOrigins = [], sessionSameSite = isProduction ? 'none' : 'lax', sessionName = 'connect.sid', sessionPath = '/' }) {
     if (!['none', 'lax', 'strict'].includes(sessionSameSite) || (sessionSameSite === 'none' && !isProduction)) throw new Error('Invalid session SameSite configuration');
@@ -24,7 +25,23 @@ export function createApp({ store, sessionSecret, isProduction = false, trustPro
         sameSite: sessionSameSite,
         path: sessionPath,
     };
-    app.use(cors(frontendOrigins));
+    // Standalone instances need the same early budget as the combined backend.
+    // Validate origins before using them for credentialed rejection responses.
+    const originPolicy = cors(frontendOrigins);
+    app.use(createGeneralLimiter({
+        onRejected: (req, res) => {
+            const origin = req.get('Origin');
+            res.vary('Origin');
+            if (frontendOrigins.includes(origin)) {
+                res.set({
+                    'Access-Control-Allow-Origin': origin,
+                    'Access-Control-Allow-Credentials': 'true',
+                    'Access-Control-Expose-Headers': 'Retry-After, RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset',
+                });
+            }
+        },
+    }));
+    app.use(originPolicy);
     // This service exposes API data, never search landing pages.
     app.use((req, res, next) => {
         res.set('X-Robots-Tag', 'noindex, nofollow');

@@ -1,5 +1,5 @@
 import express from "express";
-import rateLimit from "express-rate-limit";
+import { createRateLimiter } from "../../shared/middleware/createRateLimiter.js";
 import User from "../../main-api/models/User.js";
 import AnalyticsEvent from "../models/AnalyticsEvent.js";
 import { initialiseAnalyticsStorage } from "../services/analyticsStorage.js";
@@ -46,11 +46,9 @@ export function createCollectionRouter({
   initialise = initialiseAnalyticsStorage,
 } = {}) {
   const router = express.Router();
-  const limiter = rateLimit({
+  const limiter = createRateLimiter({
     windowMs: 60000,
     limit: 60,
-    standardHeaders: true,
-    legacyHeaders: false,
     message: { error: "Too many analytics events" },
   });
   const originPolicy = (req, res, next) => {

@@ -203,6 +203,14 @@ test("private subscription routes enforce JWT, CSRF and account ownership", asyn
     enabled: true,
     publicKey: keys.publicKey,
   });
+  const missing = await request("/unknown", { method: "GET" });
+  assert.equal(missing.status, 404);
+  assert.equal(
+    Number(missing.headers.get("ratelimit-remaining")),
+    Number(configResponse.headers.get("ratelimit-remaining")) - 1,
+    "falling through child routers must count a request only once",
+  );
+  await missing.arrayBuffer();
   assert.equal(
     (
       await request("/subscriptions", {

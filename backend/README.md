@@ -167,6 +167,16 @@ session creation or routing. Every path and method shares a budget of 1,000
 requests per 15 minutes, including public intake, health checks, OPTIONS and
 unknown paths. Exhausted budgets return JSON HTTP 429 with `Retry-After` and
 standard rate-limit headers. Existing stricter feature limits also apply.
+Standalone Revolution applications also create an early global limiter; their
+health, CSRF, preflight and unknown endpoints use the same baseline budget.
+Global counters belong to each application instance. Feature counters are shared
+within the backend process, including a 300-request API budget for portal account,
+dashboard, website-app, Konnect and VisitPulse reporting requests. Portal account
+updates also have a 20-request limit per 15 minutes because they verify passwords.
+Konnect applies its private API budget once at its parent router. All limiters
+use `shared/middleware/createRateLimiter.js` for JSON errors, non-cacheable 429
+responses, standard headers and IPv6 subnet grouping; keep policy limits beside
+their feature. The Uniform Shop API never exempts paths based on file extensions.
 Public Konnect intake is mounted before cookie,
 trusted-origin, session and CSRF middleware; it has its own parser and rate limits.
 Other requests use the common stack. `/health` runs before body/session middleware.
@@ -186,6 +196,11 @@ sessions; multiple instances need shared stores or appropriate routing. See the
 root README for cross-domain cookie deployment.
 
 ## Changes and verification
+
+Run all backend tests from the repository root with `npm test --workspace backend`.
+The shared and Revolution rate-limit tests exercise exhausted budgets before
+parsing or session creation, all API registry prefixes and common HTTP methods,
+preflights, unknown paths, forwarding-header spoofing and IPv6 subnet rotation.
 
 Add endpoints to the relevant API's `routing/` folder and mount them from its
 `index.js` (Main API groups portal routes in `routing/portal.js`).

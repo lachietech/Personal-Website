@@ -2,7 +2,6 @@ import express from "express";
 import mongoose from "mongoose";
 import Message from "../models/KonnectMessage.js";
 import { requirePortalAuth } from "../../main-api/middleware/auth.js";
-import { apiLimiter } from "../../shared/middleware/rateLimits.js";
 import { requireObjectIdParam } from "../../shared/middleware/databaseInput.js";
 import { InputError } from "../../shared/utils/security.js";
 import {
@@ -12,7 +11,7 @@ import {
 } from "../utils/konnect.js";
 
 const router = express.Router();
-router.use(apiLimiter, requirePortalAuth);
+router.use(requirePortalAuth);
 router.param("messageId", requireObjectIdParam("message"));
 
 router.get("/messages", async (req, res) => {

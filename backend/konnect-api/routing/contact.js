@@ -1,5 +1,5 @@
 import express from "express";
-import rateLimit from "express-rate-limit";
+import { createRateLimiter } from "../../shared/middleware/createRateLimiter.js";
 import { deliverContact } from "../services/konnect.js";
 import { contactPayload } from "../utils/konnect.js";
 import { InputError } from "../../shared/utils/security.js";
@@ -21,22 +21,18 @@ router.use(
     });
     next();
   },
-  rateLimit({
+  createRateLimiter({
     windowMs: 60_000,
     limit: 60,
-    standardHeaders: true,
-    legacyHeaders: false,
     message: { error: "Too many requests. Please try again later." },
   }),
 );
 router.options(paths, (_req, res) => res.sendStatus(204));
 router.post(
   paths,
-  rateLimit({
+  createRateLimiter({
     windowMs: 15 * 60_000,
     limit: 10,
-    standardHeaders: true,
-    legacyHeaders: false,
     message: { error: "Too many messages. Please try again later." },
   }),
   (req, res, next) =>

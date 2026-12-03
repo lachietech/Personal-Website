@@ -1,6 +1,7 @@
 import bcrypt from "bcryptjs";
 import express from "express";
-import { loginLimiter } from "../config.js";
+import { accountUpdateLimiter, loginLimiter } from "../config.js";
+import { apiLimiter } from "../../shared/middleware/rateLimits.js";
 import {
   clearPortalCookie,
   createPortalToken,
@@ -15,6 +16,7 @@ import {
 } from "../utils/portal-data.js";
 
 const router = express.Router();
+router.use(apiLimiter);
 const MAX_FAILED_ATTEMPTS = 5;
 const LOCK_MINUTES = 15;
 
@@ -76,7 +78,7 @@ router.get("/me", requirePortalAuth, (req, res) => {
   res.json({ user: req.portalUser });
 });
 
-router.put("/account", requirePortalAuth, async (req, res) => {
+router.put("/account", accountUpdateLimiter, requirePortalAuth, async (req, res) => {
   try {
     const user = await User.findById(req.portalUser.id);
     if (!user || !user.active) {

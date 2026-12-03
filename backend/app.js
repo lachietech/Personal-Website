@@ -10,7 +10,7 @@ import {
   generateCsrfToken,
   protectFromCsrf,
 } from "./shared/middleware/csrf.js";
-import { generalLimiter } from "./shared/middleware/rateLimits.js";
+import { createGeneralLimiter } from "./shared/middleware/rateLimits.js";
 import { errorHandler, notFoundHandler } from "./shared/middleware/errors.js";
 import {
   enforceTrustedOrigins,
@@ -25,7 +25,7 @@ export function createApp() {
 
   app.use(helmet(securityHeaders));
   // Bound every request before parsing bodies, creating sessions or routing.
-  app.use(generalLimiter);
+  app.use(createGeneralLimiter());
   // Revolution retains its own bowler sessions, exact-origin policy and CSRF
   // contract. Mount it before the portal's session and CSRF middleware.
   for (const api of apis) {

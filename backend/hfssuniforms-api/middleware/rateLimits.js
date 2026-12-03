@@ -1,31 +1,18 @@
-import rateLimit from "express-rate-limit";
+import { createRateLimiter } from "../../shared/middleware/createRateLimiter.js";
 
-const defaults = {
-  windowMs: 15 * 60 * 1000,
-  standardHeaders: true,
-  legacyHeaders: false,
-};
-
-export const generalLimiter = rateLimit({
-  ...defaults,
-  max: 600,
-  skip: (req) =>
-    req.method === "GET" &&
-    /\.(?:css|js|map|png|jpg|jpeg|gif|webp|svg|ico|woff2?|ttf)$/i.test(
-      req.path,
-    ),
+export const generalLimiter = createRateLimiter({
+  limit: 600,
 });
 
-export const authLimiter = rateLimit({
-  ...defaults,
-  max: 25,
+export const authLimiter = createRateLimiter({
+  limit: 25,
   skipSuccessfulRequests: true,
-  skip: (req) => req.method === "GET" || req.path === "/logout",
+  skip: (req) =>
+    ["GET", "HEAD", "OPTIONS"].includes(req.method) || req.path === "/logout",
   message: { error: "Too many sign in attempts. Please try again later." },
 });
 
-export const uniformsApiLimiter = rateLimit({
-  ...defaults,
-  max: 300,
+export const uniformsApiLimiter = createRateLimiter({
+  limit: 300,
   message: { error: "Too many requests. Please try again later." },
 });

@@ -1,5 +1,5 @@
 import { Router } from "express";
-import rateLimit from "express-rate-limit";
+import { createRateLimiter } from "../shared/middleware/createRateLimiter.js";
 import multer from "multer";
 import mongoose from "mongoose";
 import Admin from "./models/admin.js";
@@ -25,7 +25,7 @@ async function requireAdmin(req, res, next) {
   }
   next();
 }
-const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: "draft-8", legacyHeaders: false,
+const loginLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: "draft-8",
   message: { error: "Too many login attempts. Try again later." } });
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024, files: 1, fields: 2, fieldSize: 20000, parts: 4 },
   fileFilter: (_req, file, callback) => {
