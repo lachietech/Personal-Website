@@ -1,7 +1,10 @@
 import bcrypt from "bcryptjs";
 import express from "express";
-import { accountUpdateLimiter, loginLimiter } from "../config.js";
-import { apiLimiter } from "../../shared/middleware/rateLimits.js";
+import {
+  apiLimiter,
+  portalAccountUpdateLimiter as accountUpdateLimiter,
+  portalLoginLimiter as loginLimiter,
+} from "../../shared/middleware/rateLimits.js";
 import {
   clearPortalCookie,
   createPortalToken,

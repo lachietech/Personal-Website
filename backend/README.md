@@ -108,8 +108,8 @@ once; both request mounting and startup use this registry.
 Keep feature-specific code beside its feature. Add shared helpers only when
 several features need the same behavior. `app.js` shows middleware order while
 `shared/config/http.js` contains security-header and session settings. Uniform Shop
-delegates CSRF and rate limits to its middleware folder and applies authentication
-once to protected API routes.
+delegates CSRF to its middleware folder, imports rate limits from the shared file
+and applies authentication once to protected API routes.
 
 Konnect and VisitPulse use the account model and authentication middleware owned by
 Main API. Their feature models, routes, services and utilities live
@@ -173,10 +173,12 @@ Global counters belong to each application instance. Feature counters are shared
 within the backend process, including a 300-request API budget for portal account,
 dashboard, website-app, Konnect and VisitPulse reporting requests. Portal account
 updates also have a 20-request limit per 15 minutes because they verify passwords.
-Konnect applies its private API budget once at its parent router. All limiters
-use `shared/middleware/createRateLimiter.js` for JSON errors, non-cacheable 429
-responses, standard headers and IPv6 subnet grouping; keep policy limits beside
-their feature. The Uniform Shop API never exempts paths based on file extensions.
+Konnect applies its private API budget once at its parent router. All limiter
+definitions and their common factory live in `shared/middleware/rateLimits.js`.
+API modules import the named policies directly; add or adjust limits in that
+shared file. It supplies JSON errors, non-cacheable 429 responses, standard
+headers and IPv6 subnet grouping. The website contact form allows five submissions
+per hour per IP. The Uniform Shop API never exempts paths based on file extensions.
 Public Konnect intake is mounted before cookie,
 trusted-origin, session and CSRF middleware; it has its own parser and rate limits.
 Other requests use the common stack. `/health` runs before body/session middleware.

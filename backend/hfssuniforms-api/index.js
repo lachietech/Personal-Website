@@ -9,10 +9,10 @@ import {
   protectFromCsrf,
 } from "./middleware/csrf.js";
 import {
-  authLimiter,
-  generalLimiter,
+  uniformsAuthLimiter as authLimiter,
+  uniformsGeneralLimiter as generalLimiter,
   uniformsApiLimiter,
-} from "./middleware/rateLimits.js";
+} from "../shared/middleware/rateLimits.js";
 import authRoutes from "./routing/auth.js";
 import posOrdersRoutes from "./routing/posOrders.js";
 import posProductsRoutes from "./routing/posProducts.js";

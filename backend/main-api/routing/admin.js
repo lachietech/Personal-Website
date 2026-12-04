@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
 import express from "express";
-import { adminApiLimiter } from "../config.js";
+import { portalAdminApiLimiter as adminApiLimiter } from "../../shared/middleware/rateLimits.js";
 import { requirePortalAdmin, requirePortalAuth } from "../middleware/auth.js";
 import Client from "../models/Client.js";
 import User from "../models/User.js";

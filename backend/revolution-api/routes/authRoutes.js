@@ -3,7 +3,11 @@ import Account from '../models/Account.js';
 import AuthAttempt from '../models/AuthAttempt.js';
 import Bowler from '../models/Bowler.js';
 import { sanitizeEmail } from '../middleware/validation.js';
-import { loginLimiter, accountEmailLimiter, accountActionLimiter } from '../middleware/ratelimiters.js';
+import {
+    revolutionLoginLimiter as loginLimiter,
+    revolutionAccountEmailLimiter as accountEmailLimiter,
+    revolutionAccountActionLimiter as accountActionLimiter,
+} from '../../shared/middleware/rateLimits.js';
 import { hashPassword, verifyPassword, normalizeUsername, validPasswordInput, passwordError, hashToken, validToken } from '../utils/passwords.js';
 import { takeAuthAttempt } from '../utils/authAttempts.js';
 import { regenerateSession, saveSession, destroySession } from '../utils/session.js';

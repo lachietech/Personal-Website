@@ -1,5 +1,8 @@
 import express from "express";
-import { createRateLimiter } from "../../shared/middleware/createRateLimiter.js";
+import {
+  konnectIntakeLimiter,
+  konnectContactLimiter,
+} from "../../shared/middleware/rateLimits.js";
 import { deliverContact } from "../services/konnect.js";
 import { contactPayload } from "../utils/konnect.js";
 import { InputError } from "../../shared/utils/security.js";
@@ -21,20 +24,12 @@ router.use(
     });
     next();
   },
-  createRateLimiter({
-    windowMs: 60_000,
-    limit: 60,
-    message: { error: "Too many requests. Please try again later." },
-  }),
+  konnectIntakeLimiter,
 );
 router.options(paths, (_req, res) => res.sendStatus(204));
 router.post(
   paths,
-  createRateLimiter({
-    windowMs: 15 * 60_000,
-    limit: 10,
-    message: { error: "Too many messages. Please try again later." },
-  }),
+  konnectContactLimiter,
   (req, res, next) =>
     req.is("application/json")
       ? next()

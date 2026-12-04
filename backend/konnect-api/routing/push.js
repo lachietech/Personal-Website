@@ -1,5 +1,5 @@
 import express from "express";
-import { createRateLimiter } from "../../shared/middleware/createRateLimiter.js";
+import { konnectPushTestLimiter } from "../../shared/middleware/rateLimits.js";
 import { requirePortalAuth } from "../../main-api/middleware/auth.js";
 import { InputError } from "../../shared/utils/security.js";
 import Subscription from "../models/PushSubscription.js";
@@ -58,11 +58,7 @@ router.delete("/push/subscriptions", async (req, res) => {
 });
 router.post(
   "/push/test",
-  createRateLimiter({
-    windowMs: 60_000,
-    limit: 3,
-    message: { error: "Please wait before sending another test notification." },
-  }),
+  konnectPushTestLimiter,
   async (req, res) => {
     const config = pushConfiguration();
     if (!config.enabled)

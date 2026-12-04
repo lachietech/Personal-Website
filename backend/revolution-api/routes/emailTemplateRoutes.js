@@ -3,9 +3,9 @@ import EmailTemplate from '../models/EmailTemplate.js';
 import { sanitizeString } from '../middleware/validation.js';
 import { requireAdminApi } from '../middleware/auth.js';
 import {
-    generalWriteLimiter,
-    strictWriteLimiter
-} from '../middleware/ratelimiters.js';
+    revolutionGeneralWriteLimiter as generalWriteLimiter,
+    revolutionStrictWriteLimiter as strictWriteLimiter,
+} from '../../shared/middleware/rateLimits.js';
 
 const router = Router();
 const validTemplateNames = new Set(['registration-confirmation']);

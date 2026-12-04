@@ -16,11 +16,11 @@ import {
     validateObjectIdArray 
 } from '../middleware/validation.js';
 import {
-    reservationLimiter,
-    generalWriteLimiter,
-    strictWriteLimiter,
-    registrationLimiter
-} from '../middleware/ratelimiters.js';
+    revolutionReservationLimiter as reservationLimiter,
+    revolutionGeneralWriteLimiter as generalWriteLimiter,
+    revolutionStrictWriteLimiter as strictWriteLimiter,
+    revolutionRegistrationLimiter as registrationLimiter,
+} from '../../shared/middleware/rateLimits.js';
 import {
     requireAdminApi,
     requireBowlerAuth

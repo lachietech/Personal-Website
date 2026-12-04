@@ -66,9 +66,9 @@ async function login(apiBase, username, password) {
 Common statuses: `400` invalid input, `401` missing/expired authentication,
 `403` origin/CSRF/role/password-change rejection, `404` missing resource or endpoint,
 `413` oversized body, `429` rate limit, and `500`/`503` operation or service failure.
-Most errors contain `{ error }`; some legacy contact/token responses use `{ message }`
-and some shared rate-limit responses are plain text. Check status and content type
-instead of assuming every failure has one JSON shape.
+Most errors contain `{ error }`; some legacy contact/token responses use `{ message }`.
+All rate-limit responses are JSON with `{ error }`, HTTP 429 and `Retry-After`.
+The policies for every API are defined in `backend/shared/middleware/rateLimits.js`.
 
 ## Shared and public routes
 

@@ -10,9 +10,9 @@ import {
     validateInteger 
 } from '../middleware/validation.js';
 import {
-    generalWriteLimiter,
-    strictWriteLimiter
-} from '../middleware/ratelimiters.js';
+    revolutionGeneralWriteLimiter as generalWriteLimiter,
+    revolutionStrictWriteLimiter as strictWriteLimiter,
+} from '../../shared/middleware/rateLimits.js';
 import { 
     requireBowlerAuth,
     requireAdminApi

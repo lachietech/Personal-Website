@@ -8,9 +8,9 @@ import {
     validateObjectId 
 } from '../middleware/validation.js';
 import {
-    generalWriteLimiter,
-    strictWriteLimiter
-} from '../middleware/ratelimiters.js';
+    revolutionGeneralWriteLimiter as generalWriteLimiter,
+    revolutionStrictWriteLimiter as strictWriteLimiter,
+} from '../../shared/middleware/rateLimits.js';
 import { 
     requireAdminApi
 } from '../middleware/auth.js';

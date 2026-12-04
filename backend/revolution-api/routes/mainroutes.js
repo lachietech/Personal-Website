@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { pageViewLimiter } from '../middleware/ratelimiters.js';
+import { revolutionPageViewLimiter as pageViewLimiter } from '../../shared/middleware/rateLimits.js';
 
 const router = Router();
 router.get('/api/csrf-token', pageViewLimiter, (req, res) => res.json({ csrfToken: req.csrfToken() }));
