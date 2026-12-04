@@ -1,5 +1,5 @@
 export const PRODUCTION_API_ORIGIN =
-  "https://personal-website-53mf.onrender.com";
+  "https://api.nielseninnovations.com";
 
 export function resolveApiOrigin(value, production = false) {
   if (!value) return production ? PRODUCTION_API_ORIGIN : "";
